@@ -1,4 +1,10 @@
-Welcome to the PowerSurge wiki!
+Welcome to the **PowerSurge** wiki!
+
+<img width="200" height="200" alt="PowerSurge logo" src="https://github.com/user-attachments/assets/90daf393-7ddb-48b7-9a94-bf639e4e528f" /> 
+<img width="1000" height="200" alt="PowerSurge logo Label hollow" src="https://github.com/user-attachments/assets/cc270e9a-4540-4dd9-a92d-a83d38252442" />
+
+
+
 
 **PowerSurge** is an open-source 2D game engine and development toolkit built upon [[Open Surge](https://github.com/alemart/opensurge)](https://github.com/alemart/opensurge), designed to combine the speed and responsiveness of classic platformers with the depth of fighting games, beat ’em ups, and action RPGs. Developed alongside the Densetsu universe, PowerSurge aims to provide a versatile foundation for creating everything from straightforward arcade experiences to complex, story-driven adventures.
 
