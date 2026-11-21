@@ -115,14 +115,14 @@ SoLoud is integrated into the documented standard native build, while additional
 
 PowerSurge also relies on several supporting projects, either inherited from Open Surge or introduced through its newer integrations.
 
-| Resource | Function | License | Source |
+| Resource | Function | License |
 | ----- | ----- | ----- | ----- |
-| [Allegro 5](https://github.com/liballeg/allegro5) | Cross-platform multimedia, graphics and input infrastructure | zlib |  |
-| [SurgeScript](https://github.com/alemart/surgescript) | Game scripting language and runtime | Apache 2.0 |  |
-| [PhysicsFS](https://github.com/icculus/physfs) | Virtual filesystem and resource access | zlib |  |
-| [miniaudio](https://github.com/mackron/miniaudio) | Audio device output through the SoLoud backend | Dual-licensed: public-domain dedication / MIT No Attribution in current upstream |  |
-| [Qt](https://www.qt.io) | GUI framework used by the EasyRPG-derived editor | LGPL/GPL/commercial options, depending on module |  |
-| [liblcf](https://github.com/EasyRPG/liblcf) | Legacy RPG Maker database formats and conversion reference | MIT |  |
+| [Allegro 5](https://github.com/liballeg/allegro5) | Cross-platform multimedia, graphics and input infrastructure | zlib |
+| [SurgeScript](https://github.com/alemart/surgescript) | Game scripting language and runtime | Apache 2.0 |
+| [PhysicsFS](https://github.com/icculus/physfs) | Virtual filesystem and resource access | zlib |
+| [miniaudio](https://github.com/mackron/miniaudio) | Audio device output through the SoLoud backend | Dual-licensed: public-domain dedication / MIT No Attribution in current upstream |
+| [Qt](https://www.qt.io) | GUI framework used by the EasyRPG-derived editor | LGPL/GPL/commercial options, depending on module |
+| [liblcf](https://github.com/EasyRPG/liblcf) | Legacy RPG Maker database formats and conversion reference | MIT |
 
 Additional third-party decoders, DSP components, fonts and other libraries may have their own licensing terms. The exact obligations depend on the versions and components included in a particular distribution.
 
