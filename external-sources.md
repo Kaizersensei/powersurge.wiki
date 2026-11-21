@@ -116,7 +116,7 @@ SoLoud is integrated into the documented standard native build, while additional
 PowerSurge also relies on several supporting projects, either inherited from Open Surge or introduced through its newer integrations.
 
 | Resource | Function | License |
-| ----- | ----- | ----- | ----- |
+| ----- | ----- | ----- |
 | [Allegro 5](https://github.com/liballeg/allegro5) | Cross-platform multimedia, graphics and input infrastructure | zlib |
 | [SurgeScript](https://github.com/alemart/surgescript) | Game scripting language and runtime | Apache 2.0 |
 | [PhysicsFS](https://github.com/icculus/physfs) | Virtual filesystem and resource access | zlib |
