@@ -1,15 +1,31 @@
-Welcome to the **PowerSurge** wiki!
+# PowerSurge
 
-<img width="128" height="128" alt="PowerSurge logo" src="https://github.com/user-attachments/assets/90daf393-7ddb-48b7-9a94-bf639e4e528f" /> 
+<img width="128" height="128" alt="PowerSurge logo" src="https://github.com/user-attachments/assets/90daf393-7ddb-48b7-9a94-bf639e4e528f" />
 <img width="600" height="128" alt="PowerSurge logo Label hollow" src="https://github.com/user-attachments/assets/cc270e9a-4540-4dd9-a92d-a83d38252442" />
 
+## Overview
 
+PowerSurge is a 2D game engine and authoring toolkit for responsive movement, brawler combat, connected-world exploration and RPG depth. This wiki brings together creator guides, system references and engine documentation.
 
+## Start here
 
-**PowerSurge** is an open-source 2D game engine and development toolkit built upon [[Open Surge](https://github.com/alemart/opensurge)](https://github.com/alemart/opensurge), designed to combine the speed and responsiveness of classic platformers with the depth of fighting games, beat ’em ups, and action RPGs. Developed alongside the Densetsu universe, PowerSurge aims to provide a versatile foundation for creating everything from straightforward arcade experiences to complex, story-driven adventures.
+1. [Get started](Getting-Started) with the editor and a first level.
+2. [Create a durable project](Projects-and-Assets) and organize its content.
+3. Learn [editor navigation and placement](Editor-Basics), then explore the topics below.
 
-At its core, PowerSurge brings together technologies and design principles from several established open-source projects: **OpenBOR** for its extensive actor and combat systems, **EasyRPG** for database-driven content authoring and RPG mechanics, **Box2D** for rigid-body physics, and **SoLoud** for advanced audio processing. These are integrated into a unified architecture supporting configurable characters, abilities, world interactions, progression, environmental simulation, and persistent game state.
+Check [Feature status](Feature-Status) for what is available and its limits. Planned work is collected in the [Roadmap](Roadmap); earlier stages are covered in [Project history](Project-History).
 
-PowerSurge's long-term goal is to make sophisticated 2D game development more accessible without sacrificing creative freedom or technical flexibility. Through integrated level editing, a familiar database editor, reusable gameplay systems, and extensive customization, it seeks to let developers concentrate on designing their games rather than repeatedly rebuilding their foundations. While development and integration remain ongoing, PowerSurge is intended to grow into a capable, extensible engine for both Densetsu projects and independent creators.
+## Browse the documentation
 
-PowerSurge combines and leverages the power of other engines and frameworks by reusing or adapting code and functionality. For a comprehensive list see [External Sources](external-sources)
+| Area | What you will find |
+| --- | --- |
+| [Getting started](Documentation#getting-started) | Create a project and learn what is available. |
+| [World authoring](Documentation#world-authoring) | Build and present your game world. |
+| [Gameplay systems](Documentation#gameplay-systems) | Connect exploration, action and RPG progression. |
+| [World systems](Documentation#world-systems) | Understand interactions and environmental behavior. |
+| [Engine development](Documentation#engine-development) | Build, inspect and verify engine changes. |
+| [About the project](Documentation#about-the-project) | Read the vision, future direction, history and credits. |
+
+The [complete documentation index](Documentation) lists every topic. Read [About PowerSurge](About-PowerSurge) for the project vision or [Sources and licenses](Sources-and-Licenses) for attribution and notices.
+
+Documentation navigation: Wiktor · 3 December 2026.

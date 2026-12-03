@@ -1,0 +1,29 @@
+# Wall Tool
+
+## Overview
+
+Walls are rectangular image-based elements with optional collision, nine-patch slicing and openings. Use them for framed surfaces, buildings and decorative structures. New walls have collision **off** by default.
+
+## Create and edit
+
+Open **Level > Wall Tool** or choose **Walls** on the toolbar. Select a PNG from the project's wall images, then choose **Add rectangle** or **Draw rectangle**. **Select / move** picks an existing wall; eight handles resize it. **Snap walls to grid** applies grid increments to movement and resizing.
+
+Add source images under `images/walls/` in your project and use **Refresh wall textures**. Engine source artwork belongs in `assets/game/images/walls/`; changing that source does not overwrite existing independent projects.
+
+The inspector supports source margins and nine independent source cells. Corners keep their frame size; centers and edges tile by default, with clipped final tiles. They can stretch explicitly. Set the wall's name, position, size, background/foreground plane, Z-order and brightness. Brightness 15 preserves the image; 0 is black.
+
+## Openings and collision
+
+Use **Draw opening** for a door or window, then refine its local position and size numerically. An opening subtracts only from its owning wall, both visually and from its optional collision. It does not erase another wall or terrain behind it. Transparency and drawing plane do not imply solidity.
+
+Collision uses the existing native terrain routes. Box2D props, acoustic blocking and light blocking need separate adapters; enabling native wall collision does not establish those behaviors.
+
+## Preview and save
+
+Valid inspector edits preview after a short interval; **Preview** refreshes explicitly. **Save level** or **Ctrl+S** saves the shared level record. Undo, recovery and conflict handling use that same document. Invalid shapes retain the previous active geometry and cannot be saved.
+
+**Save patch for texture** stores reusable slicing settings beside the selected project image. New walls use the patch; existing walls change only with **Apply saved patch**. Level saving remains separate. Legacy and organized image paths keep their own sidecar identity.
+
+Esc/right click cancels the current gesture. Middle click samples, middle drag pans, and Ctrl+wheel zooms. Limits include 128 walls per level, 16 openings per wall and 4096-pixel wall dimensions. Irregular shapes, rotation and deformation remain planned.
+
+Documentation: Wiktor · 3 December 2026.

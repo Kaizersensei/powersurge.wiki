@@ -1,8 +1,14 @@
 ## **Open-Source Foundations and Third-Party Resources**
 
+## Overview
+
 PowerSurge builds upon the work of several established open-source projects. Each contributes specialized technologies, proven design principles, or development tools that help form a unified 2D game engine. Rather than simply combining separate applications, PowerSurge aims to integrate their strengths into a consistent runtime and authoring environment.
 
 We acknowledge and credit the original developers and contributors whose work makes this project possible.
+
+### Integration scope
+
+These credits include current dependencies, adapted behavior and historical authoring/reference work. They do not imply that every upstream application, script language or editor is bundled or fully supported. See [Feature status](Feature-Status) for scoped capabilities and [Sources and licenses](Sources-and-Licenses) for the retained source/distribution notices. The exact included versions and their notices govern a particular build.
 
 ### **Primary Projects**
 
@@ -136,3 +142,5 @@ PowerSurge's open-source licensing does not imply that every game, original char
 
 For further information, consult the upstream repositories linked above and the corresponding license files distributed with the respective software.
 
+
+Integration-scope clarification: Wiktor · 3 December 2026.
