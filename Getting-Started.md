@@ -2,29 +2,55 @@
 
 ## Overview
 
-PowerSurge is a developing 2D engine and authoring toolkit for responsive action, connected worlds and optional RPG systems. Start with a small playable level, then add the services your game needs. The engine preview is not the full Densetsu game.
+This guide takes you from the main menu to a small saved level and an isolated playtest. It uses the current native application, its bundled content and the existing shared material library. See [Feature status](Feature-Status) for supported capabilities and remaining limits.
 
-The wiki describes current repository capabilities and their limits. An experimental course, a visible database field and a completed game feature are different milestones. See [Feature status](Feature-Status) before depending on a developing system.
+## 1. Open the editor
 
-## Open the editor
+Start the application and choose **Editor** from the main menu. The editable bundled project opens in spatial editing mode. **F12** switches between editing and play; **F10** opens the database. **F1** shows searchable editor commands and quick tips.
 
-1. Start the native application and choose **Editor** from the main menu.
-2. The editor opens the editable bundled project. **F12** switches between spatial editing and play.
-3. Use **F10** or **File > Database** for reusable definitions. Spatial placement stays in the level editor.
-4. Open **F1** in the editor for searchable commands and shortcut help.
+The bundled project is editable content inside the application installation. **Rebuilding the application replaces the build folder, including bundled edits and saves.** Use an independent project for work you want to keep.
 
-Bundled content is editable. Keep backups outside the application build folder: rebuilding replaces that entire folder, including bundled edits and saves. For durable work, use **File > New project** or **File > Save project copy** to create an independent project. See [Projects and assets](Projects-and-Assets).
+## 2. Create an independent project
 
-## Make a small world
+Choose **File > New project...**. In the Project workspace dialog, enter a new project-folder path under an existing parent folder, outside the application build folder. Enter a project name and choose **New project**.
 
-Create a level through the database's **Levels > New level** command. Give it a display name and a stable lowercase key. Resolve existing database drafts and stop an active test before structural creation. A new level has a small safe starting area and uses the shared runtime setup.
+The destination folder must not already exist. The application copies its bundled starting content and opens the new project. Normal gameplay progress is not imported. If you have already edited the bundled content and want to keep those edits, save them first and use **File > Save project copy...** instead.
 
-Paint with registered [terrain materials](Terrain-and-Materials), add [walls](Wall-Tool), then build a [background](Backgrounds-and-Sky). Configure reusable [items, dialogue and events](Database) through the database rather than duplicating gameplay state in presentation objects.
+Before changing projects, save or discard existing terrain, placement and database drafts. Stop an active playtest first. [Projects and assets](Projects-and-Assets) explains the different project commands and what they copy.
 
-## Save and test
+## 3. Create a practice level
 
-Save database and spatial edits before choosing **Test saved project**. A test runs from a separate saved-content snapshot with separate progress. **Stop test / return to source** reopens the source scene; it does not restore a frozen copy of the running world. Saved test-only edits are not merged into your project automatically.
+1. In the database, choose **Levels**, then **New level...**. Project creation opens the database; use F10 to open it if needed.
+2. Set **Name** to `Practice room` and **Stable key** to `practice-room`. Leave the organizational parent empty for this example.
+3. Choose **Create level**. The project receives a new level and its one-level starter sequence.
+4. On the new level record, choose **Open for spatial editing...**, then confirm with **Open source**.
 
-Continue with [Editor basics](Editor-Basics), [Database](Database), and [World exploration](World-Exploration). Contributors can use [Building](Building) and [Testing](Testing).
+Use a unique key if `practice-room` already exists. Stable keys use 1–48 lowercase letters, digits or hyphens and begin with a letter. Creation writes the new source records immediately; it is separate from undoing a brush stroke or an ordinary record edit.
+
+The new scene has a player, camera, shared runtime setup and a safe starter floor. Close the database with **Close database** or F10 to work on the level canvas. Keep the floor while learning the tools. You do not need to recreate the common gameplay services in each level.
+
+## 4. Shape and decorate the level
+
+Choose a registered material in the **Materials** palette, then use the terrain tool to extend the floor. Drag to paint; right-drag erases. Shift plus two clicks draws a straight line. Esc or right click cancels an unfinished line.
+
+Middle drag pans, Ctrl+wheel zooms, and middle click samples the active tool's target. Click an entity or decoration palette entry to arm placement, or drag it onto the level and release to place one instance. Undo is available for supported edits.
+
+Continue with [Terrain and materials](Terrain-and-Materials), [Wall Tool](Wall-Tool), or [Backgrounds and sky](Backgrounds-and-Sky) when the small scene works. Keep spatial placement in the level editor and reusable definitions in the [Database](Database).
+
+## 5. Save the project
+
+Choose **File > Save project...**, then **Save project** in its dialog. This saves database drafts and spatial edits before saving the current authored entry level. Check the result; a later failure can leave earlier files successfully saved.
+
+For individual operations, the database's **Save** saves a record, while **File > Save all level edits** saves terrain and placements. **Ctrl+S depends on the active surface**, so use the named commands when learning. [Editor basics](Editor-Basics#save-the-right-content) has the save reference.
+
+## 6. Playtest and return
+
+Choose **Test > Test saved source...**, or open the database and choose **Test saved project**. Confirm the replacement. The test starts from saved content with separate progress. Press F12 to resume gameplay if the test is in edit mode.
+
+To return, use **Test > Stop owned test...** or the database's **Stop test / return to source**, then confirm. The source scene restarts with its authoring workspace retained. Test progression and test-only spatial edits are not imported.
+
+The retained source database still edits source definitions during a test. It is not a disposable copy just because a playtest is running. Save those source definitions and reload the test to try them. See [Testing](Testing#test-your-saved-project) for the full source/test workflow.
+
+You now have an independent project, a saved authored level and a way to test it without using normal game progress. To connect more scenes, continue with [World exploration](World-Exploration).
 
 Documentation: Wiktor · 3 December 2026.
