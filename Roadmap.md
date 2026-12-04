@@ -32,3 +32,9 @@ Single-player foundation and connected play take priority over multiplayer gamep
 Historical minigame brainstorms and unconfirmed references remain outside the committed roadmap. No current implementation is inferred from them.
 
 Documentation: Wiktor · 3 December 2026.
+
+### Future prefab asset export
+
+The prefab editor should support exporting a composite as a static decorative image. A second export option should produce a separate image for each subgroup and a parent that preserves their organization, supporting asset production within the editor. Output format, bounds, transparency, transforms and asset registration remain to be designed when prefab work reaches this feature.
+
+Signed: President

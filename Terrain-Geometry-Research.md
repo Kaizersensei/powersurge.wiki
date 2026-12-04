@@ -95,3 +95,106 @@ Signed: President
 A hands-on test of an existing terrain shape confirmed point editing, curve editing, point insertion and subsequent editing, player collision against the changed terrain, and scene-tree response to clicks. This is a focused result; other authoring paths, performance and extended gameplay remain to be tested.
 
 Signed: President
+
+### New-project starter template
+
+The maintained starter template now specifies a vector floor centered around world zero, with the player and sky origin aligned to that coordinate system. This applies when creating a new project; existing project files are not migrated or replaced. JSON structure has been checked, but a rebuilt package and interactive startup/collision test are still required.
+
+Signed: President
+
+### New-level creation
+
+New levels created through the database workspace now receive a vector starter floor and a world-zero spawn. Creation journals distinguish the vector template from older cell-based templates, retaining the older recovery path. The affected editor components compile; the integrated creation and recovery checks still need to run in a rebuilt application.
+
+Signed: President
+
+### Shader material groundwork
+
+The existing material registry already describes shader profiles, typed parameters and companion maps. A renderer-independent 2D context now defines signed world coordinates, altitude in metres, and optional geometry-derived boundary normal, distance and slope. Missing boundary information remains explicitly unavailable; texture normal maps describe surface detail and are not terrain slope. This context is not yet attached to the vector renderer or supplied to shaders.
+
+The Godot material references include stochastic de-tiling and Voronoi-style variation, slope/altitude masks and weather responses. These are study references rather than directly executable OpenGL shaders. Adaptation must preserve stable world-space sampling and define blending and edge behavior. A future shader bevel can use boundary distance and direction, including holes and the selected separate, continuous or soft-seam contact mode; generating and efficiently supplying that data is still an open design and performance task. Visual relief does not change collision.
+
+Signed: President
+
+### Deferred bevel experiment
+
+After vector shapes are fully integrated, compare low-resolution masks generated from resolved contours for a shader bevel. Derive approximate edge distance and outward direction, smooth/interpolate as needed, and combine the broad bevel with material normal maps and lighting. Test curves, holes, narrow areas and touching/overlapping shapes under separate, continuous and soft-seam contact modes. Cache and invalidate affected regions on geometry changes; evaluate resolutions, artifacts and cost before selecting an approach. Visual relief does not alter collision.
+
+Signed: President
+
+### Integrated vector editing checkpoint
+
+Vector scene publication now stages edits from the prior prepared world and reuses unchanged shape data and material bitmaps. Reload materials replaces vector textures without rebuilding geometry or collision. The Pick inspector offers names, numeric rotation and scale, and whole-shape deletion; these are undoable and retain stable shape identities. Native diagnostics cover these operations, but interactive inspector and large-scene performance verification remain open. Automatic relocation of actors enclosed by edited terrain, full material effects, shape grouping and prefabs are not complete.
+
+Signed: President
+
+### Resuming after terrain edits
+
+When vector terrain encloses a living actor, the editor plans a nearby clear location, then tries the actor's spawn and level spawn as fallbacks. Terrain and other living soft-solid actors are considered. Positions are applied only after a plan exists for every affected actor; otherwise resuming is refused. Ordinary committed actions remain active; affected grapple or traversal attachments are released. An isolated test covered one enclosed player and preserved health. Multi-actor, fallback and no-solution scenarios still require integrated verification.
+
+Signed: President
+
+The disposable vector authoring check now also verifies that a fully blocked relocation leaves the player unchanged and that a distant actor-spawn fallback is used when nearby space is blocked. These are single-player service checks; multi-actor planning, attachment cleanup and manual editor interaction remain to be verified.
+
+Signed: President
+
+### Shape collision routes and visual order
+
+The vector shape inspector now exposes the existing default, green and yellow terrain collision routes and a separate visual-order value. Changing either property is undoable; visual stacking does not change collision routing. The affected components compile and the standalone vector diagnostic passes, but the updated controls have not yet been packaged or tested interactively.
+
+Signed: President
+
+### Boundary carving
+
+A separate Carve operation supports closed template or multipoint cuts that cross a filled vector shape's boundary. Unlike an interior hole, boolean carving converts the affected target contours to straight segments; the editor warns before placement and undo restores the prior curves. Whole-shape removal is refused in this operation, and open or sample-preserving brush paths are not eligible. The core diagnostic passed 119 checks and the affected components compiled. The new editor flow still needs integrated and hands-on verification.
+
+Signed: President
+
+### Freehand sample regeneration
+
+A sampled vector path can be regenerated from its retained original pointer samples using adjustable simplification tolerance and smoothing. The inspector warns that regeneration replaces manual point edits; the prior path remains available through undo. Shape identity and source samples are retained. The affected components compiled and 122 focused vector checks passed; the editor-path check and interactive review await an integrated build.
+
+Signed: President
+
+The combined integration build passed the native vector geometry and authoring checks, including route/order undo, boundary carving, freehand regeneration, safe relocation and save handling. These checks use synthetic editor-service inputs; the new controls still require hands-on review.
+
+Signed: President
+
+### Shift-line input binding
+
+The vector terrain tools now support Shift plus two clicks to create a line without changing the selected shape or freehand tool. The initial click selects line mode; the second may be placed after releasing Shift. Grid snapping, the configured line width/curve and Escape or right-click cancellation apply. The related components compiled; the added editor-path checks await an integrated run and real input review.
+
+Signed: President
+
+### Shape duplication
+
+Vector shapes can be duplicated from Pick with a one-grid-step offset. The independent copy receives a new shape ID while retaining contours, curves, freehand samples, material and collision properties; duplication is undoable. The core and editor components compiled and 125 focused vector checks passed. The added editor-path check and real interaction still await an integration build.
+
+Signed: President
+
+### Point and knife gestures
+
+In Pick, Shift-click inserts a point at the cursor on the nearest connected contour segment; Ctrl-click removes a nearby point. Alt-drag splits the selected filled shape into two independently editable shapes. The knife must span every boundary it crosses; open paths and paths with retained freehand samples are currently refused. Knife cuts flatten affected curves into straight segments; undo restores the original shape. This replaces the earlier vector Shift-line shortcut; the Line tool remains available.
+
+Optional 32×32 cursor icons are reserved in the helper atlas, using one-based grid coordinates: insert row 5 column 2, remove row 5 column 3, knife row 5 column 4. Empty cells use temporary markers. Filled cells are picked up when the atlas is reloaded.
+
+The native checks cover point and knife services, including a cut through a hole. Actual mouse/keyboard gestures and the knife preview still require hands-on verification.
+
+Signed: President
+
+Modifier-assisted point editing uses the editor's Shift-click and Ctrl-click commands directly. Shift-click inserts on the selected contour; Ctrl-click removes a nearby control point. The vector editor diagnostic checks modifier routing as well as authoring operations. Manual interaction remains part of editor review.
+
+
+### Shape and prefab direction
+
+A common shape foundation is intended for freeform and grid-snapped level and prefab construction. Collision, visual placement and materials are independent. A future nine-patch projection may mask a rectangular patch with any shape, while surface-following projection requires a separate study. Existing walls remain supported until equivalent behavior and safe migration are demonstrated.
+
+Prefab authoring should preserve editable source groups and offer linked compositions, independent copies, flattened group or subgroup images, and hybrid exports with separate interactive parts and simplified collision. Linked reuse is distinct from renderer batching or instancing; image outputs require an explicit rebuild when source changes.
+
+Deferred: non-destructive Boolean groups for union, subtraction and intersection. Shapes remain editable children with explicit ordering and semantics to be designed, and scene-tree icons should be reserved for these groups. This is separate from the current destructive, undoable Add area operation, which converts affected curves to segments.
+
+Signed: President.
+
+The shape editor source now includes an undoable Add area operation for closed template and multipoint shapes. It preserves the target identity and properties, but converts affected curves to segments and refuses sampled or open paths. The changed components compile; the new operation has not yet been packaged or run in the interactive editor. The helper atlas reserves one-based row 5 columns 5, 6 and 7 for union, subtraction and intersection group icons; these groups remain deferred.
+
+Signed: President.
