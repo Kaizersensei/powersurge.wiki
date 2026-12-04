@@ -1,5 +1,5 @@
 <img width="80" height="80" alt="PowerSurge logo" src="https://github.com/user-attachments/assets/90daf393-7ddb-48b7-9a94-bf639e4e528f" /> 
-<img width="480" height="80" alt="RS_banner_thin" src="https://github.com/user-attachments/assets/163be881-7598-4570-bef4-4bbff3d99c28" /> 
+<a href="https://retraissance.itch.io/"><img width="480" height="80" alt="RS_banner_thin" src="https://github.com/user-attachments/assets/163be881-7598-4570-bef4-4bbff3d99c28" /></a> 
 <img width="80" height="80" alt="Densetsu_logo_light" src="https://github.com/user-attachments/assets/cea79dfc-bea5-40ac-9890-e50b96f3eb02" />
 
 
