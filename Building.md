@@ -28,6 +28,8 @@ powershell -ExecutionPolicy Bypass -File .\Build.ps1
 
 Compilation and a required-content preflight occur before the old folder is removed. Missing required content therefore leaves the previous output intact. A later staging error can still leave incomplete output; fix the reported error before retrying. Do not treat preflight as a rollback guarantee for every packaging failure.
 
+Once tool prerequisites pass, the script records the latest configure, compile and staging output in the ignored local file `out/build.log`. A new run replaces that transcript; copy it elsewhere if it must be retained for troubleshooting.
+
 The staged executable is stripped; the native compiler output retains debugging information. Editable source resources belong in `assets/game/`, while maintained definitions remain under `labs/content/`. Builds do not write source changes back from staged copies.
 
 ## Other assembly targets

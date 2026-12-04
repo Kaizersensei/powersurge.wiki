@@ -58,6 +58,20 @@ Resolve unsaved spatial edits and database drafts before replacing source levels
 
 For a disposable playtest, use **Test > Test saved source...**. Reload and Stop have their own owned-test commands. [Testing](Testing#test-your-saved-project) explains which edits belong to source and which belong to the test copy.
 
-Empty-space deselection, overlap-selection improvements, a scene tree, organizational groups and broader mode palettes remain planned. Prefab editing and multipoint terrain authoring are also pending. See [Roadmap](Roadmap).
+Overlap-selection improvements, additional scene-tree element types, organizational groups and broader mode palettes remain planned. Prefab editing and multipoint terrain authoring are also pending. See [Roadmap](Roadmap).
+
+## Terrain scene tree and movement in development
+
+The first scene-tree surface lists live terrain shapes by their stable IDs and materials; selecting one opens its inspector. The tree can be shown or hidden from View. Objects, walls, decorations, authored names and hierarchy remain future work.
+
+In Pick, dragging a terrain shape previews its outline at the new location; releasing commits the movement as one terrain undo step. Movement follows the editor grid, or the terrain cell resolution when the grid is off. Esc or right-click cancels the gesture. **View > Terrain stroke guides** reveals up to 256 strokes of the selected shape, their endpoints and curve control points. Guides are visual only and cannot yet be edited. These changes are in source and await interactive verification in a new build.
+
+## Selection update in development
+
+An upcoming editor update clears the inspected selection when Pick is used on empty space. A Deselect control in Edit and at the right of the toolbar also clears the selection; the terrain brush retains its working shape. This change is in source and awaits interactive verification in a new build.
+
+## Palette update in development
+
+An upcoming editor update makes the palette follow the active tool: Terrain shows materials, Objects shows placeable objects, and Decoration shows bricks. Material names with folder paths can be filtered by parent folder; search narrows the visible results. Events uses the current event-anchor workflow rather than presenting the object palette as an event-template library. This change is in source and awaits interactive verification in a new build.
 
 Documentation: Wiktor · 3 December 2026.
