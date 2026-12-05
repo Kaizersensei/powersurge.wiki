@@ -198,3 +198,57 @@ Signed: President.
 The shape editor source now includes an undoable Add area operation for closed template and multipoint shapes. It preserves the target identity and properties, but converts affected curves to segments and refuses sampled or open paths. The changed components compile; the new operation has not yet been packaged or run in the interactive editor. The helper atlas reserves one-based row 5 columns 5, 6 and 7 for union, subtraction and intersection group icons; these groups remain deferred.
 
 Signed: President.
+
+### Closed-shape editor test gate
+
+The new terrain workflow uses closed shapes. Line and freehand drawing create filled polygonal coverage at the configured stroke width; a two-point linear stroke produces a straight strip. This conversion creates editable perimeter points and replaces the stroke's original editable centerline and samples. Undo removes the entire new shape in one step. Earlier terrain formats are not a compatibility target.
+
+The current test build includes point and knife gestures, templates, multipoint shapes, holes, carving, Add area, collision and visual-order controls. The focused geometry check passed 138 checks plus 13 isolated obstacle checks; the editor journey passed 50 checks in a disposable session. These are service-driven checks, not interactive mouse, large-level performance, multi-actor relocation or visual acceptance. Manual testing remains the gate before calling the foundation complete. Boolean group editing, prefab authoring, wall-tool integration and shader materials remain separate work.
+
+Signed: President.
+
+### Shape editor workflow refinements
+
+Shape creation settings are available from the toolbar, leaving the terrain drawer for material selection. The terrain scene tree fills the available height and can collapse to its title bar. Its terrain entries offer duplicate (offset by the grid) and delete. The new freehand outline pass reduces perimeter points and attempts to fit curves; it checks topology and total area difference and falls back when the candidate is unsuitable. The geometry diagnostic passed 143 checks and 13 obstacle checks, including a representative freehand curve. Visual and interactive review are still required.
+
+Rectangle multi-selection, common-property editing with mixed-value indicators, affine bounding-box handles, and scene-tree entries and context actions for other element types are not yet implemented. Numeric single-shape rotation and scaling already exist. These changes have not yet been included in the current portable build.
+
+Signed: President.
+
+### Multi-selection and transforms
+
+Pick can drag a marquee from empty space to select intersecting terrain-shape bounds. The inspector exposes shared material, fill, collision, route and visual-order values; differing values are shown as multiple values. Group property changes and group movement are each one undo step. Single shapes offer numeric rotation/scale and optional bounding-box corner handles for affine deformation; the opposite corner remains fixed. Corner handles are a first transform interface and do not yet apply to multiple shapes together.
+
+The scene tree includes terrain, persistent objects, bricks and walls; supported entries offer duplicate and delete. Terrain and object/brick actions use their respective level history; walls use the shared level-document history. Freehand fitting uses a bounded area/topology approximation; visual inspection remains necessary.
+
+The focused geometry check passed 143 checks and 13 isolated obstacle checks, the editor journey passed 62 checks including selection and undo, the UI contract passed 108 checks, and the wall check passed 119 checks. The installed executable passed the editor journey again. Automated checks do not establish hands-on interaction or large-level performance.
+
+Signed: President.
+
+### Terrain palette and persistent deformation frames
+
+Terrain creation options are shown in a movable, collapsible Shape tools palette. Stroke-width editing applies to freehand; Line creates a one-pixel closed strip. Only the active mode is highlighted, and Deselect sits beside Pick. Labeled controls in the shape and wall inspectors use label-first rows with bounded field widths.
+
+The bounding frame is a four-corner deformation frame, not an affine transform. Dragging a corner keeps the other three fixed; the changed frame is stored with the shape and survives subsequent edits, undo and save/reload. Folded or collapsed frames are refused. Mapping Bézier control points through a non-affine deformation is an approximation.
+
+The automated editor journey now creates, moves and edits terrain, toggles collision, saves and reloads the document, then checks the reloaded collision samples and the actual actor body's clearance against both states. The installed build passed 80 checks; geometry passed 143 plus 13 obstacle checks, the editor contract 108, and wall checks 119. The body probe does not simulate a full walking/jumping playthrough; interactive layout and motion remain separate checks.
+
+Signed: President.
+
+### Ground contact on sampled slopes
+
+A shallow deformed vector floor exposed brief ground-contact losses while walking. A disposable reproduction uses the same slope dimensions and the actual actor and sampled collision chunks. The actor bridge now attempts to reacquire solid floor within three pixels after an unintended contact loss during ordinary grounded locomotion; explicit jump and detach states are excluded.
+
+The focused reproduction passed uphill and downhill movement without ground-state losses, plus a jump and a walk off the edge. The existing editor journey also passed 84 checks. This is a bounded contact fix rather than a general proof for every slope, moving surface or combat state; hands-on testing remains valuable.
+
+Signed: President.
+
+### Collision masks and shape collider overlay
+
+Vector terrain still samples coverage in two-pixel cells on a 64-pixel grid. Runtime collision now combines those samples into a continuous mask per shape and active region where the mask fits the 32 MiB bitmap budget; oversized regions fall back to bounded spatial partitions. Shapes and collision routes remain separate. This removes internal chunk tops and sides from ordinary-sized collision masks. Large-world memory and performance remain to be measured.
+
+View > Collision overlays > Shape collision masks shows solid sampled coverage in cyan and outlines active runtime mask bounds. Include non-solid shape preview adds hypothetical coverage in orange; non-solid shapes do not become collidable. The overlay has a work limit and may request zooming in. Both toggles start off.
+
+The slope trace reproduced a solver jump to the top of an internal collision chunk. A vertical-only merge removed the penetration but exposed horizontal seam stalls; the two-dimensional mask removed both in the tested slope. The final focused run passed 143 geometry checks, 17 obstacle checks and 151 editor/actor checks, including downhill and uphill movement, jumping, leaving an edge, no sampled penetration or sustained stall, holes, negative coordinates and routes. The mask visual and broader gameplay still need hands-on review.
+
+Signed: President.
