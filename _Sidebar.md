@@ -44,5 +44,4 @@
 - [Project history](Project-History)
 - [Sources and licenses](Sources-and-Licenses)
 - [External sources](external-sources)
-
-Navigation: Wiktor.
+- [AI Usage policies](ai-usage-policies)
