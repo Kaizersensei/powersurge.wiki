@@ -60,6 +60,15 @@ For a conflicting database record, keep or copy the draft before choosing how to
 
 If project creation fails after copying begins, the incomplete destination can be preserved with an explanation. Inspect and back it up before choosing a different destination or resolving the cause; an existing folder will not be overwritten on retry.
 
-The bundled application project lives inside build output. Rebuilding replaces that output, including bundled edits and saves. See [Building](Building) before rebuilding, [Database](Database) for record editing and [Testing](Testing) for source/test ownership.
+The bundled application project lives inside build output. The manual build script stages a replacement and preserves build-folder images and user-owned or modified files; the previous installation is retained. Close the application and see [Building](Building) before rebuilding. See [Database](Database) for record editing and [Testing](Testing) for source/test ownership.
 
 Documentation: Wiktor · 3 December 2026.
+
+Decoration PNGs in images/decoration and its subfolders are registered when a level loads. The decoration palette displays their relative paths, and placements save a path-derived stable definition. Keep the path unchanged after placing an image; moving or renaming it changes the definition. Invalid or oversized images are skipped and reported in the log. Signed: President.
+
+
+In the level editor, File > Refresh Assets rescans the active project's decoration, texture, background and wall image lists without changing level placements or unsaved drafts. The status shows the active content location and decoration count. Existing placed decorations retain their current image until the level is reloaded; removing a file hides it from the refreshed palette but does not delete placements. Registered terrain material definitions remain separate from the texture file list. Signed: President.
+
+
+The bundled editor project can also read raw decoration PNGs from the installation's images/decoration folder, recursively. Installation images take precedence for that bundled project. File > Refresh Assets discovers additions without restarting. Independent projects do not implicitly depend on the installation folder. Signed: President.
+

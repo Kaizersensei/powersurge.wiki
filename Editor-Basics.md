@@ -27,7 +27,7 @@ Click an entity or decoration palette entry to arm its placement tool. Dragging 
 
 **Pick/Inspect** selects and inspects. Placement belongs to the corresponding placement tool. Middle-click sampling follows the active workflow: terrain shape/material, entity template with overrides, event helper, decoration, or wall. A sampled target can arm its associated tool, so check the active mode before continuing.
 
-In terrain editing, drag to paint, right-drag to erase, and Shift plus two clicks to draw a line. Esc/right click cancels the pending first point. Use G or the grid controls to change the brush/grid. Selected terrain has a cyan contour with a dark halo; the overlay includes visible disconnected regions associated with that shape and its holes.
+Vector terrain uses the Shape tools palette for closed templates, multipoint shapes, lines and freehand shapes. In Pick, Shift-click inserts a point, Ctrl-click removes a point, and Alt-drag cuts an eligible shape. Esc or right click cancels an unfinished gesture. Selected shapes have a cyan outline; individual points and their curve handles can be edited. The toolbar shows available Z and brightness values, including mixed values for multiple shapes.
 
 Wall geometry and background arrangements have dedicated surfaces under **Level > Wall Tool...** and **Level > Background layers**. Their preview/save commands are described in [Wall Tool](Wall-Tool) and [Backgrounds and sky](Backgrounds-and-Sky).
 
@@ -58,13 +58,13 @@ Resolve unsaved spatial edits and database drafts before replacing source levels
 
 For a disposable playtest, use **Test > Test saved source...**. Reload and Stop have their own owned-test commands. [Testing](Testing#test-your-saved-project) explains which edits belong to source and which belong to the test copy.
 
-Overlap-selection improvements, additional scene-tree element types, organizational groups and broader mode palettes remain planned. Prefab editing and multipoint terrain authoring are also pending. See [Roadmap](Roadmap).
+Further overlap-selection improvements, organizational groups, prefab editing and broader authoring surfaces remain planned. See [Roadmap](Roadmap).
 
 ## Terrain scene tree and movement in development
 
 The first scene-tree surface lists live terrain shapes by their stable IDs and materials; selecting one opens its inspector. The tree can be shown or hidden from View. Objects, walls, decorations, authored names and hierarchy remain future work.
 
-In Pick, dragging a terrain shape previews its outline at the new location; releasing commits the movement as one terrain undo step. Movement follows the editor grid, or the terrain cell resolution when the grid is off. Esc or right-click cancels the gesture. **View > Terrain stroke guides** reveals up to 256 strokes of the selected shape, their endpoints and curve control points. Guides are visual only and cannot yet be edited. These changes are in source and await interactive verification in a new build.
+In Pick, dragging a terrain shape previews movement and releasing commits one undoable change. Drag empty space to select multiple shapes; the inspector shows common properties and marks differing values. Enable Edit points to manipulate points and Bézier handles. Use Transform bounds for corner-by-corner deformation. Esc or right click cancels an unfinished gesture.
 
 ## Selection update in development
 
@@ -72,6 +72,11 @@ An upcoming editor update clears the inspected selection when Pick is used on em
 
 ## Palette update in development
 
-An upcoming editor update makes the palette follow the active tool: Terrain shows materials, Objects shows placeable objects, and Decoration shows bricks. Material names with folder paths can be filtered by parent folder; search narrows the visible results. Events uses the current event-anchor workflow rather than presenting the object palette as an event-template library. This change is in source and awaits interactive verification in a new build.
+An upcoming editor update makes the palette follow the active tool: Terrain shows materials, Objects shows placeable objects, and Decoration shows decorative assets. Material names with folder paths can be filtered by parent folder; search narrows the visible results. Events uses the current event-anchor workflow rather than presenting the object palette as an event-template library. This change is in source and awaits interactive verification in a new build.
 
 Documentation: Wiktor · 3 December 2026.
+
+The editor toolbar displays the selected or prepared element's Z and brightness when those values are available. Mixed terrain selections show multiple values. Vector terrain shapes have an editable brightness from 0 to 15; older shapes default to 15. Actor brightness is not an editor property. Signed: President.
+
+
+Level Z-layers use 0–1 for editable world elements; actor sprites default to 0.5. At equal Z-layer, actors draw above terrain, which draws above decorations. Existing out-of-range authored values are retained until edited. Values above 1 are reserved for UI/HUD conventions. This ordering change requires in-application verification. Signed: President.

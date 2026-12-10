@@ -1,5 +1,7 @@
 # Terrain geometry research
 
+> Earlier dated entries below are historical development notes. The current editor uses closed vector shapes, editable points, multi-selection and per-shape brightness; older entries describing unconnected or open-path prototypes are superseded. Legacy green/yellow collision routes are inactive; earlier route references below are historical.
+
 InfiniBoard is a useful reference for vector-shape editing workflows. This is a source review, not a claim that the features below are already present in PowerSurge.
 
 ## Useful groundwork
@@ -252,3 +254,6 @@ View > Collision overlays > Shape collision masks shows solid sampled coverage i
 The slope trace reproduced a solver jump to the top of an internal collision chunk. A vertical-only merge removed the penetration but exposed horizontal seam stalls; the two-dimensional mask removed both in the tested slope. The final focused run passed 143 geometry checks, 17 obstacle checks and 151 editor/actor checks, including downhill and uphill movement, jumping, leaving an edge, no sampled penetration or sustained stall, holes, negative coordinates and routes. The mask visual and broader gameplay still need hands-on review.
 
 Signed: President.
+
+Vector terrain merges registered palette libraries with its level material library for palette selection and rendering. Materials keep their stable IDs and folder-based names; texture files still require registration. Signed: President.
+

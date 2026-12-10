@@ -33,8 +33,10 @@ Historical minigame brainstorms and unconfirmed references remain outside the co
 
 Documentation: Wiktor · 3 December 2026.
 
+See [Prefab readiness and inspector inventory](Prefab-Readiness) for the current cross-surface prerequisites and property audit.
+
 ### Future prefab asset export
 
-The prefab editor should support exporting a composite as a static decorative image. A second export option should produce a separate image for each subgroup and a parent that preserves their organization, supporting asset production within the editor. Output format, bounds, transparency, transforms and asset registration remain to be designed when prefab work reaches this feature.
+The prefab editor should support exporting suitable decorative content as a static image, or separate subgroup images with a parent. Terrain always remains grouped live runtime geometry and is never flattened. Sky and background compositions are separate from level-element prefabs. Define the required database records, dependencies and migrations before binding these workflows.
 
 Signed: President

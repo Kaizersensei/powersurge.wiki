@@ -10,13 +10,17 @@ Open **Level > Wall Tool** or choose **Walls** on the toolbar. Select a PNG from
 
 Add source images under `images/walls/` in your project and use **Refresh wall textures**. Engine source artwork belongs in `assets/game/images/walls/`; changing that source does not overwrite existing independent projects.
 
-The inspector supports source margins and nine independent source cells. Corners keep their frame size; centers and edges tile by default, with clipped final tiles. They can stretch explicitly. Set the wall's name, position, size, background/foreground plane, Z-order and brightness. Brightness 15 preserves the image; 0 is black.
+The inspector supports source margins and nine independent source cells. Corners keep their frame size; centers and edges tile by default, with clipped final tiles. They can stretch explicitly. Set the wall's name, position, size, Z-layer and brightness. Walls use the shared level Z-layer ordering; the former foreground flag remains in existing data but no longer determines their rendering pass. Brightness 15 preserves the image; 0 is black.
 
 ## Openings and collision
 
 Use **Draw opening** for a door or window, then refine its local position and size numerically. An opening subtracts only from its owning wall, both visually and from its optional collision. It does not erase another wall or terrain behind it. Transparency and drawing plane do not imply solidity.
 
 Collision uses the existing native terrain routes. Box2D props, acoustic blocking and light blocking need separate adapters; enabling native wall collision does not establish those behaviors.
+
+## Rendering
+
+Visible nine-patch pieces are submitted in per-wall batches; off-screen walls are culled before their pieces are inspected. Unchanged source images and geometry are reused during preview staging. This source change awaits interactive verification.
 
 ## Preview and save
 
@@ -27,3 +31,5 @@ Valid inspector edits preview after a short interval; **Preview** refreshes expl
 Esc/right click cancels the current gesture. Middle click samples, middle drag pans, and Ctrl+wheel zooms. Limits include 128 walls per level, 16 openings per wall and 4096-pixel wall dimensions. Irregular shapes, rotation and deformation remain planned.
 
 Documentation: Wiktor · 3 December 2026.
+
+Legacy collision-route values in existing records are retained but inactive. Solid elements use shared collision; Z-layer controls visual ordering.

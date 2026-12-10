@@ -18,15 +18,15 @@ The preset describes the build; it does not install dependencies. Preserve bundl
 
 ## Rebuild the editable application
 
-Back up any project data or saves inside `build/` and close the application running from that folder. From the repository root:
+Close all PowerSurge instances before rebuilding. From the repository root:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Build.ps1
 ```
 
-**The script deletes and recreates the entire `build/` folder**, including bundled edits, saves, settings and archives. Compiler intermediates in `out/native` are reused. The result is `build/powersurge.exe`; ZIP packaging is separate.
+The script assembles a candidate separately, preserves existing `build/images` files and user-owned or modified content, and reports conflicts in favor of the existing build copies. It checks for changes during staging, then retains the previous installation as a dated backup before switching to the candidate. A failed stage leaves the current installation in place; a failed switch attempts to restore it. Compiler intermediates in `out/native` are reused. The result is `build/powersurge.exe`; ZIP packaging is separate.
 
-Compilation and a required-content preflight occur before the old folder is removed. Missing required content therefore leaves the previous output intact. A later staging error can still leave incomplete output; fix the reported error before retrying. Do not treat preflight as a rollback guarantee for every packaging failure.
+Keep independent backups of important projects. A build may refuse to continue if it encounters an unrecognized ownership marker, linked paths, concurrent edits or a running application. Inspect the reported issue rather than removing the retained files.
 
 Once tool prerequisites pass, the script records the latest configure, compile and staging output in the ignored local file `out/build.log`. A new run replaces that transcript; copy it elsewhere if it must be retained for troubleshooting.
 

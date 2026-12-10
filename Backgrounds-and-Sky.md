@@ -31,3 +31,5 @@ Calendar time controls celestial phase. Cloud movement uses simulation-time delt
 This is not an Earth ephemeris. Lunar phase/orbit, stars, multiple cloud layers, cast shadows and sky-driven terrain lighting remain later work. Rotation, mirrored layer scale and custom background shaders are not exposed by the current background adapter.
 
 Documentation: Wiktor · 3 December 2026.
+
+Sky is an independent in-engine system. Background compositions are separately reusable layer definitions, not members of level-element prefabs. Managed background pass metadata from older records is retained but ignored; all managed layers render as backgrounds. Legacy `.bg` scripts retain their separate loading path.
