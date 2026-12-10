@@ -53,7 +53,7 @@ Choose **Test > Laboratories** in the editor and select an interactive course or
 
 ```powershell
 .\powersurge.exe --lab-list
-.\powersurge.exe --lab terrain
+.\powersurge.exe --lab vector-course
 .\powersurge.exe --lab terrain-journey
 .\powersurge.exe --lab database-check
 .\powersurge.exe --lab physics
@@ -63,15 +63,23 @@ Choose **Test > Laboratories** in the editor and select an interactive course or
 
 Labs use the same engine and services as the application, create their own disposable content/progress, and **never rebuild the engine**. Do not invoke internal continuation identities directly or assume a historical launcher exists in the current executable.
 
+## Vector versus older terrain checks
+
+Use the vector course/authoring checks for the new shape workflow. Older `terrain`, `terrain-journey`, lighting and bevel cases still exercise their own supported paths; passing a cell-renderer case does not certify vector rendering or material effects. Source registration also does not mean a later Z/brightness/route-retirement change was executed in that build.
+
+For new vector source levels, verify creation, move/point edits, holes, save/reopen, collision near slopes and fresh source/test return. Keep fixtures and normal progress separate. No runtime tests were run as part of this wiki reconciliation.
+
 ## Choose a focused check
 
 | Concern | Example native scenario |
 | --- | --- |
+| Vector course and authoring | `vector-course`, `vector-editor-check` |
+| Vector geometry foundation | `vector-geometry-check` |
 | Editor placement and source saving | `editor-contract` |
 | Database documents and runtime | `database-check` |
 | Source/project test lifecycle | `test-session-check`, `project-session-check` |
 | Connected terrain travel | `terrain-journey` |
-| Terrain normals and bevels | `terrain-lighting-check`, `bevel-check` |
+| Cell-renderer normals and bevels | `terrain-lighting-check`, `bevel-check` |
 | Material images and residency | `material-catalog-check` |
 | Backgrounds, sky and environment | `background-check`, `background-setup-check`, `sky-check`, `environment-check` |
 | Wall slicing and optional collision | `walls-check` |
@@ -82,4 +90,4 @@ Explicitly saved laboratory edits or `--keep-lab` retain an owned workspace. Ret
 
 A focused passing check establishes its named scope. Physical-device usability, movement feel, sustained performance and complete gameplay acceptance need their own assessment. Keep raw reports, screenshots and recovery data private. Public documentation should describe the behavior and limits without copying those artifacts.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

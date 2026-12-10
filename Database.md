@@ -32,7 +32,7 @@ For example, select an existing item in **Items**, change its name or descriptio
 | Backgrounds and Background Layers | Shared compositions, layer templates and creation/preview workflows |
 | Skies | Registered sky profiles and their supported sky/cloud presentation |
 
-Unsupported original fields remain unavailable with explanations. Prices belong to shop offers; this item form does not create an economy editor. A wind acceleration request is not actor-force application. Point/spot light records and calendar lighting fields do not establish local-light rendering or time-driven terrain light.
+Unsupported original fields remain unavailable with explanations. Prices belong to shop offers; this item form does not create an economy editor. A wind acceleration request is not actor-force application. Point/spot light records and calendar lighting fields do not establish local-light rendering or time-driven terrain light. The current vector renderer consumes registered color/tint and shape brightness, not the cell terrain normal-lighting/bevel pass; editing those material fields does not port that renderer.
 
 Continue with [Quests, dialogue and events](Quests-Dialogue-and-Events), [Terrain and materials](Terrain-and-Materials), [Lighting](Lighting), or [Backgrounds and sky](Backgrounds-and-Sky) for those specific workflows.
 
@@ -62,7 +62,7 @@ Limits include 4,096 indexed records, 1 MiB per record, 64 MiB total record data
 
 ## Create levels and other supported records
 
-**Levels > New level...** creates a source scene, terrain document, level record and one-level starter sequence. It requires clean drafts, no pending creation recovery and a stopped test. Creation writes the structural change immediately; ordinary record undo does not delete the resulting level. [Getting started](Getting-Started#3-create-a-practice-level) gives a complete example.
+**Levels > New level...** creates a source scene, **vector-terrain document**, level record and one-level starter sequence around world zero. There is no cell/vector selector; the old cell-terrain dialog description is stale. It requires clean drafts, no pending creation recovery and a stopped test. Creation writes the structural change immediately; ordinary record undo does not delete the resulting level. [Getting started](Getting-Started#3-create-a-practice-level) gives a complete example.
 
 Backgrounds and Background Layers have their own creation workflows. Terrain has recent append-only material creation in source, with existing identities/order protected and interactive verification still pending. These features do not imply unrestricted creation or deletion in every database family.
 
@@ -76,4 +76,4 @@ An active playtest retains this source workspace. Editing and saving its shared 
 
 Background **Preview drafts** is an explicit exception that safely previews captured background records. It does not save them or establish general catalog hot reload. Image refresh likewise uses the current session's definitions. Use each surface's documented preview and save controls separately.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

@@ -17,13 +17,13 @@ The native level editor works in the loaded world. **F12** switches between spat
 | Jump the editor view to the spawn | **Level > Go to spawn**, or Home |
 | Find commands and quick tips | F1 |
 
-Zoom ranges from 20% to 1000%. A middle drag pans without sampling. Text fields, active controls and modal dialogs retain their own keys; merely focusing a panel does not turn movement keys into world input. Panel scrolling remains available. Editor zoom does not change window resolution, brush size or physics.
+Zoom ranges from 20% to 1000%. A middle drag pans without sampling. Text fields, active controls and modal dialogs retain their own keys; merely focusing a panel does not turn movement keys into world input. Panel scrolling remains available. Editor zoom does not change window resolution, authored shape dimensions or physics.
 
 Use **View > Right drawer** to show the inspector/palette area. **View > Interface scale** changes interface size independently of world zoom. **Help > UI icon legend** explains mapped icons; readable text remains available when an icon is missing.
 
 ## Choose a tool and place content
 
-Click an entity or decoration palette entry to arm its placement tool. Dragging an entry over the level and releasing places one undoable instance. Releasing over the interface or cancelling does not place it. A material palette entry selects the active shape's material; material drags apply at their destination.
+Click an entity or decoration palette entry to arm its placement tool. Dragging an entry over the level and releasing places one undoable instance. Releasing over the interface or cancelling does not place it. On vector terrain, a material palette entry prepares the material for the next shape. Assign an existing picked shape through its inspector Material field; vector material drag/drop is disabled.
 
 **Pick/Inspect** selects and inspects. Placement belongs to the corresponding placement tool. Middle-click sampling follows the active workflow: terrain shape/material, entity template with overrides, event helper, decoration, or wall. A sampled target can arm its associated tool, so check the active mode before continuing.
 
@@ -60,21 +60,27 @@ For a disposable playtest, use **Test > Test saved source...**. Reload and Stop 
 
 Further overlap-selection improvements, organizational groups, prefab editing and broader authoring surfaces remain planned. See [Roadmap](Roadmap).
 
-## Terrain scene tree and movement in development
+## Scene tree and vector selection
 
-The first scene-tree surface lists live terrain shapes by their stable IDs and materials; selecting one opens its inspector. The tree can be shown or hidden from View. Objects, walls, decorations, authored names and hierarchy remain future work.
+Use **View > Scene tree** to show the floating tree. Its supported terrain, object, decoration and wall entries select their corresponding element; terrain entries expose Duplicate/Delete actions. Organizational hierarchy and a general cross-type prefab selection system are not implemented by this tree.
 
-In Pick, dragging a terrain shape previews movement and releasing commits one undoable change. Drag empty space to select multiple shapes; the inspector shows common properties and marks differing values. Enable Edit points to manipulate points and Bézier handles. Use Transform bounds for corner-by-corner deformation. Esc or right click cancels an unfinished gesture.
+In Pick, drag a terrain shape to move it. Drag empty space for a terrain marquee based on bounding-box intersection. The inspector shows shared fields and marks differing values. Moves and common-property edits apply through a single transaction. **Duplicate (+grid)** makes an independent shape; it does not create a linked prefab.
 
-## Selection update in development
+**Edit points** enables node/handle editing. **Transform bounds** deforms one selected shape corner-by-corner while leaving other corners fixed; folded frames are rejected. Numeric fields that commit on Enter require confirmation. Refer to [Terrain and materials](Terrain-and-Materials) for creation and cutting gestures.
 
-An upcoming editor update clears the inspected selection when Pick is used on empty space. A Deselect control in Edit and at the right of the toolbar also clears the selection; the terrain brush retains its working shape. This change is in source and awaits interactive verification in a new build.
+## Deselect and tool context
 
-## Palette update in development
+Pick on empty space or the **Deselect** control clears the inspected selection. Deselect is also available in Edit. The terrain tool can retain its working creation settings; clearing an inspection does not delete a shape. Esc/right click cancels an unfinished gesture.
 
-An upcoming editor update makes the palette follow the active tool: Terrain shows materials, Objects shows placeable objects, and Decoration shows decorative assets. Material names with folder paths can be filtered by parent folder; search narrows the visible results. Events uses the current event-anchor workflow rather than presenting the object palette as an event-template library. This change is in source and awaits interactive verification in a new build.
+## Palettes and asset refresh
 
-Documentation: Wiktor · 3 December 2026.
+Terrain exposes registered materials and the floating **Shape tools** palette; Objects exposes placeable objects; Decoration exposes registered decoration images. Search and folder/category filters narrow the corresponding palette. Events uses the current event-anchor workflow rather than a generic event-template library.
+
+**File > Refresh Assets** rescans active project image lists. Decoration files and registered terrain materials remain distinct: a new PNG does not itself become a terrain material. Refresh does not replace existing image pixels or install a changed definition snapshot. See [Projects and assets](Projects-and-Assets).
+
+The current source implements these controls, while recent layout, brightness and shared-Z changes still need integrated interaction checks in a matching build.
+
+Documentation: Wiktor · 10 December 2026.
 
 The editor toolbar displays the selected or prepared element's Z and brightness when those values are available. Mixed terrain selections show multiple values. Vector terrain shapes have an editable brightness from 0 to 15; older shapes default to 15. Actor brightness is not an editor property. Signed: President.
 

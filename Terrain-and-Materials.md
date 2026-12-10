@@ -2,30 +2,83 @@
 
 ## Overview
 
-Terrain is authored as material-owned shapes over cell coverage. A shape retains its identity and material association; collision and visual presentation derive from that coverage. Decorative imagery and physical behavior are separate concerns.
+**New levels use vector terrain.** You create closed shapes, edit their contours and curves, and assign registered materials. Terrain is no longer primarily authored by painting cell coverage. Existing cell-terrain scenes keep their own stored model; opening or copying a project does not convert it.
 
-## Paint and choose materials
+This guide describes current source as of 10 December 2026. Some recent editor/rendering changes still need integrated and hands-on verification in a matching build. See [Feature status](Feature-Status).
 
-In **F12**, choose **Materials** in the palette. Search by category or filename. Selecting a material changes the selected shape and supports undo. Middle click samples the shape/material association. Square and round brushes and straight strokes use the editor's grid and view mapping.
+## What changed for level creation
 
-The imported collection separates usable opaque fills from nonopaque and oversized inspection assets. Inspection images are not automatically registered terrain fills. Existing material IDs preserve shape references even if an image path changes. Texture import does not assign physical, acoustic or reaction properties.
+**Database > Levels > New level...** now creates a vector document, a removable rectangular starter floor, a source scene and a one-level starter sequence. The new scene's player and terrain use world origin **0,0**. There is no creator-facing cell/vector selector; an older dialog caption can still say “cell-terrain.”
 
-The current color consumer supports opaque PNGs up to 1024 pixels per dimension, with an active color-texture budget of 8M pixels (8,388,608). Only textures needed by current coverage become resident. An invalid image or budget refusal preserves the previous assignment.
+The bundled starter is also vector-based. New projects copy bundled content from their application package; an existing bundled or independent project retains its files. The shared material filename may still contain `cell` without making its attached geometry cell terrain.
 
-## Edit definitions
+| Authored data | Derived runtime result |
+| --- | --- |
+| Stable shape IDs, transforms, contours and Bézier points | Triangulated filled areas for drawing |
+| Parent-owned hole contours | Cutouts in that shape's coverage |
+| Solid collision flag and valid geometry | Sampled native collision masks |
+| Registered material plus shape brightness | Repeating color texture/tint and brightness |
 
-**F10 > Terrain** edits an indexed material library through one shared document. Select a material within the library, edit its supported color, tint, UV and surface settings, then save. A fresh test adopts saved definitions; the running session does not hot-swap its catalog. Image refresh uses the current session's definitions.
+Collision is currently sampled at 2-pixel resolution. That is a derived collision representation, not the geometry you draw or a return to the old brush-authoring model.
 
-The source now includes a texture picker and append-only material creation from an existing draft. These recent additions still need interactive verification. Creation preserves existing material IDs and order; it does not make arbitrary deletion or reordering safe.
+## Create a closed shape
 
-Material normal maps and scalar surface response can participate in [static terrain lighting](Lighting). Shape bevel overrides affect appearance without altering collision.
+1. Open a source level and enter spatial editing with F12. Stop an owned test before source authoring.
+2. Select **Terrain** and use the floating **Shape tools** palette that appears.
+3. Set the operation to **New shape** and choose a registered material for the next shape.
+4. Choose a shape type and complete its gesture below. Use **Filled** and **Solid collision** where offered; an unfilled closed template uses **Outline width (px)**.
+5. Return to **Pick** to inspect the result. Save it with **File > Save all level edits**, or save the complete source project.
 
-## Limits and direction
+| Shape tool | Gesture |
+| --- | --- |
+| Triangle, Rectangle, Ellipse, Circle | Click two opposite corners; the current grid controls snapping |
+| Multipoint | Place at least three points; Enter, **Finish shape**, or clicking the first point closes it |
+| Line | Choose Line explicitly, then click two endpoints; Linear/Over/Under and Curvature describe its path |
+| Freehand | Drag and release to generate a separate closed outline; **Stroke width (px)** controls this tool |
 
-Cell coverage retains a 2-pixel collision sampling resolution. Straight square strokes use a continuous swept brush. Visual chunk work and collision regeneration follow the editor's committed changes rather than advancing gameplay while painting.
+Line creates a thin, currently one-pixel closed strip. Line and Freehand results are filled polygonal outlines, not persistent open paths. Esc/right click cancels an unfinished gesture. **Shift-click is point insertion in Pick**, not the old shortcut for starting a line. Right-drag brush erasing is not the vector editing workflow.
 
-Multipoint shape authoring, closed-shape hollowing, separate fill/outline presentation, reusable terrain prefabs and broader shape organization remain planned. General alpha terrain rendering, automatic re-import and material-driven physical reactions are not established by the current texture library.
+## Select, move and reshape
 
-See [Editor basics](Editor-Basics), [Lighting](Lighting), and [Physics](Physics-and-Interactions).
+In **Pick**, click a shape to inspect it or drag it to move. Drag empty space for a terrain marquee; selection uses bounding-box intersection. Multi-selection shows common properties and marks differing values. Group moves and supported common-property edits use one transaction.
 
-Documentation: Wiktor · 3 December 2026.
+Use the **Scene tree** to select terrain shapes and access Duplicate/Delete actions. **Duplicate (+grid)** creates an independent identity and offsets the copy by one grid step. A duplicate is not a linked prefab.
+
+Enable **Edit points** to drag contour points and Bézier handles. **Curved selected point** switches the selected node's mode; **Insert after point** and **Delete point** edit its contour. Deletion reconnects neighbors and cannot leave fewer than three closed points. In Pick, Shift-click inserts on a nearby contour segment and Ctrl-click removes a nearby point.
+
+**Transform bounds** enables single-shape corner deformation. Dragging one corner leaves the other three fixed; folded or collapsed frames are refused. Rotation and Scale X/Y are separate inspector properties. Numeric fields that commit on Enter need confirmation before the edit takes effect.
+
+## Holes, carving, additions and knife cuts
+
+First pick the target, then use a supported template or multipoint tool with the required operation:
+
+| Operation | Meaning and limit |
+| --- | --- |
+| Add hole | An interior contour owned by a selected filled shape; the cut must fit inside it |
+| Carve | A cut may cross the target boundary; affected curves become straight segments |
+| Add area | Union an area into the selected shape; affected curves become straight segments |
+| Alt-drag knife in Pick | Split an eligible shape across the finite cut into independent shapes; affected curves become segments |
+
+These are in-place undoable operations, not a non-destructive Boolean-group editor. Undo restores the prior geometry. Knife cuts must cross the required boundaries completely; protected open/sampled inputs and invalid results are refused. A hole cuts only its parent, so another overlapping shape can still occupy that space.
+
+## Materials, brightness and ordering
+
+Palette selection prepares a material for the **next** vector shape. Change an existing picked shape through its inspector's **Material**, or use the common Material field for several selected shapes. Vector material drag/drop is not the assignment workflow.
+
+**Database > Terrain** owns reusable libraries. Select a library and material, edit its supported color texture/tint, validate and save the library. **Scan project textures**, **Filter texture paths** and **Choose texture** select existing project PNGs; selecting a file does not create a material. **Add material > Add material to draft** appends a copy with a unique key/name, preserving existing identities and ordering. Save validates project-wide references and uniqueness.
+
+The attached library and registered shared-palette libraries supply the vector palette. Image files alone do not register materials. Current color images are compatible opaque PNGs up to 1024 pixels per dimension; used textures have an 8M-pixel aggregate budget. Nonopaque/oversized inspection assets remain separate from registered fills.
+
+The vector renderer currently uses world-aligned repeating color textures/tint and **Brightness 0–15**. It does not evaluate the older cell renderer's normal maps, static lighting, bevels or material blending. Stored material fields are not proof those effects are bound. **Reload materials** refreshes current-session images without changing geometry/collision; definition changes require a fresh saved-source test.
+
+Current source exposes **Z-layer 0–1**, with actor sprites defaulting to 0.5. At equal Z, actor priority is above terrain, then decoration. The latest common ordering/brightness changes need integrated verification. Legacy green/yellow collision routes are inactive; collision remains separate from visual Z.
+
+## Invalid drafts, saves and compatibility
+
+An invalid contour can remain visible as an editable draft while the last valid terrain stays published. Fix the points or undo before saving: Save refuses invalid topology. Failed scene staging preserves the prior live state. Save checks for external source changes, verifies a temporary file and retains a previous version before replacement.
+
+Terrain edits use the spatial authoring history; material records use shared database history. A source/test switch is not an implicit conversion or merge. No automatic cell-to-vector conversion or compatibility with every early prototype is promised.
+
+Grouping, linked prefabs, general non-destructive Boolean groups, vector material effects and broader performance/interaction coverage remain work in progress. See [Prefab readiness](Prefab-Readiness), [Lighting](Lighting), [Editor basics](Editor-Basics), and [Testing](Testing). [Terrain geometry history](Terrain-Geometry-Research) preserves earlier development stages, including superseded open-path experiments.
+
+Documentation: Wiktor · 10 December 2026.

@@ -20,6 +20,12 @@ Project replacement requires clean terrain, placement and database drafts. Stop 
 
 Opening a project enters its saved authored entry level. To make another scene the source entry, open that scene for spatial editing, then use **Save project**. This entry setting is separate from the destination recorded by a gameplay progress save.
 
+## New project and terrain model
+
+The maintained bundled starter is vector-based (template version3), with its player, terrain and sky origin aligned to world zero. **New project** copies the content shipped in that application's bundle; an older bundle can therefore provide an older seed. **New level** in current source creates vector terrain independently of that older dialog caption.
+
+**Open project** and **Save project copy** preserve the project's authored files and terrain model. They do not convert cell scenes or earlier vector prototypes. The `.json` extension or a material path containing `cell` is not a terrain-model selector. Inspect and back up existing content before any deliberate migration.
+
 ## What belongs to the project
 
 | Location within a project | Purpose |
@@ -62,7 +68,7 @@ If project creation fails after copying begins, the incomplete destination can b
 
 The bundled application project lives inside build output. The manual build script stages a replacement and preserves build-folder images and user-owned or modified files; the previous installation is retained. Close the application and see [Building](Building) before rebuilding. See [Database](Database) for record editing and [Testing](Testing) for source/test ownership.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.
 
 Decoration PNGs in images/decoration and its subfolders are registered when a level loads. The decoration palette displays their relative paths, and placements save a path-derived stable definition. Keep the path unchanged after placing an image; moving or renaming it changes the definition. Invalid or oversized images are skipped and reported in the log. Signed: President.
 

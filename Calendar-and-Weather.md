@@ -24,6 +24,6 @@ Packed cosmetic particles and owned wind ambience provide bounded environment pr
 
 **Database > Fields** edits existing horizontal wind definitions, including fractional strength and direction. The current binding produces owned acceleration requests; actor-force application, spatial placement and audio/particle assignments are separate prerequisites.
 
-The [sky](Backgrounds-and-Sky) uses calendar-derived celestial phase and simulation-driven cloud motion. Current [terrain lighting](Lighting) is static; a calendar profile does not yet turn the sky's sun into time-driven terrain illumination.
+The [sky](Backgrounds-and-Sky) uses calendar-derived celestial phase and simulation-driven cloud motion. The existing cell-terrain [lighting](Lighting) path is static; the current vector renderer uses color/tint and shape brightness instead. Neither a sky attachment nor a calendar profile supplies time-driven vector terrain illumination.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

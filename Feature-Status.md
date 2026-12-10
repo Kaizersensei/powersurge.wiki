@@ -2,35 +2,42 @@
 
 ## Overview
 
-This is a documentation snapshot of the current repository as reviewed on **3 December 2026**. It is not a claim that every item is included in an accepted downloadable build.
+This snapshot describes the current repository on **10 December 2026**. Source availability, a tested checkpoint and an accepted downloadable build are separate scopes. Recent source changes are not automatically present or verified in an older installation.
 
-**Current** means a scoped implementation is present and documented. **In development** means an experimental or incomplete integration. **Planned** means accepted direction still awaiting implementation or integration. Historical proofs and unconfirmed proposals do not establish current support.
+**Current** means a scoped implementation exists. **In development** means incomplete integration or verification. **Planned** identifies future work; historical proofs do not establish current support.
 
 ## Capabilities at a glance
 
-| Area | Status and useful boundary |
+| Area | Current scope and remaining boundary |
 | --- | --- |
-| Native in-world editor | Current: placement, navigation, undo and supported inspectors; redesign remains planned |
-| Independent projects | Current: create/open/copy and source/test separation; existing projects are not automatically migrated |
-| Shared database | Current: bounded record families; familiar unbound categories remain unavailable |
-| Cell terrain and material libraries | Current: material-owned coverage and registered opaque fills; recent picker/append workflow needs interactive verification |
-| Rectangular walls | Current: slicing, openings and optional native collision; physical/acoustic/light adapters remain separate |
-| Terrain lighting and bevels | Current: opt-in static directional/ambient lighting and visual relief; no cast shadows or gameplay-light queries |
-| Backgrounds and sky | Current: registered compositions, preview, viewport arrangement and stylized sky/clouds |
-| BOR-inspired actor/action integration | Current bounded subset; full OpenBOR VM/AI and broad authoring are not established |
-| RPG, quest and progress services | Current bounded native services; complete campaign and broad editor coverage remain ongoing |
-| SoLoud and acoustic services | Current backend and bounded propagation/hearing model; full stealth and soundboard editing remain developing work |
-| Shared UI | In development: conversation/widget pilot and supported inventory interactions; MP meter is a fixture |
-| Box2D prop interaction | In development: experimental one-way actor influence; reciprocal support and generic physics authoring remain incomplete |
-| Actor physics switching | Planned; isolated proofs do not establish production support |
-| Prefabs, families and larger editor redesign | Planned |
-| Companion-map generation | Planned; output/recipe storage is a separate existing foundation |
-| Multiplayer gameplay and riding/taming | Deferred future work |
+| New levels and starter projects | Vector terrain around world zero; existing content is not automatically converted |
+| Vector authoring | Closed templates, multipoint, Line/Freehand outlines, editable nodes/curves, holes, Carve/Add area, knife, duplication, marquee and corner deformation; complex/manual interaction still needs review |
+| Vector rendering | Registered repeating color/tint textures and shape brightness; cell normal-lighting/bevel/blend effects are not yet bound to vector shapes |
+| Terrain collision | Derived sampled native masks and per-shape solidity; old green/yellow route partitions are inactive |
+| Editor selection/tree | Terrain multi-selection and shared fields, Deselect, scene-tree entries/actions for supported elements; general cross-type prefab editing remains pending |
+| Shared visual ordering | Source exposes world Z-layer 0–1, actor default0.5 and actor > terrain > decoration tie priority; recent ordering/brightness integration needs verification |
+| Decorations/assets | Recursive decoration PNG registration and Refresh Assets; images and registered terrain materials have distinct ownership |
+| Source projects and database | Create/open/copy, shared drafts, guarded saves and separate test progress; unbound categories remain unavailable |
+| Nine-patch walls | Rectangle/slicing/opening/optional collision workflow remains separate from vector shapes; recent clipping/Z changes need verification |
+| Cell lighting/study | Existing opt-in static normal lighting and visual bevel work remains on its older renderer/study path; not a vector feature |
+| Sky/backgrounds | Independent sky service and reusable background compositions; managed foreground/pass switches are inactive |
+| BOR, RPG, quests and progress | Existing bounded native services; full script compatibility, campaign integration and broad editor coverage remain ongoing |
+| Audio/perception and shared UI | Existing backend and bounded service/presentation work; complete stealth, soundboards and all-menu migration remain incomplete |
+| Box2D props | Experimental actor influence in its lab; general actor switching, reciprocal support and vector integration are not implied |
+| Prefabs/families | Database-first definitions, grouping, linked instances and decorative export remain planned; terrain must stay live runtime geometry |
+| Companion-map generation | Planned; safe output/recipe storage is a separate foundation |
+| Multiplayer/riding/taming | Deferred future work |
 
-## Reading the evidence
+## What changes in a new level
 
-A compiled type, an editable data field, a staged runtime demonstration and a public acceptance record answer different questions. A successful package build does not prove movement feel or interactive compatibility. Older guides can describe gaps subsequently addressed, or a historical implementation absent from the current product.
+**New level...** now creates a vector terrain document and removable floor plus its source scene and starter sequence. There is no terrain-model chooser. An older explanatory caption can still say “cell-terrain”; it does not describe the current output.
 
-Use each topic's limits and [Roadmap](Roadmap) alongside this table. Technical contributors can consult [Testing](Testing). Project history belongs in [Project history](Project-History), rather than being presented as today's instructions.
+The old paint/erase/Shift-line instructions do not define vector authoring. Use the Shape tools palette, Pick, editable points and explicit shape operations. A saved material-library filename containing `cell` also does not select the terrain model. Read [Getting started](Getting-Started) and [Terrain and materials](Terrain-and-Materials).
 
-Documentation: Wiktor · 3 December 2026.
+## Verification limits
+
+Earlier vector checkpoints established geometry, authoring, collision and focused slope behavior. They do not certify every mouse gesture, large scene, material effect or later December 10 change. Recent asset refresh, brightness, common Z ordering, retired route/pass controls and build-preservation changes need checks in a matching build.
+
+No new engine build or gameplay tests were run for this documentation update. The wiki distinguishes source behavior from runtime acceptance and preserves existing projects rather than treating documentation changes as migrations. See [Roadmap](Roadmap), [Testing](Testing), and [Prefab readiness](Prefab-Readiness).
+
+Documentation: Wiktor · 10 December 2026.

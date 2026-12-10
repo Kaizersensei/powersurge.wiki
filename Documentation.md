@@ -23,11 +23,12 @@ Build and present your game world.
 | Topic | Use this guide to… |
 | --- | --- |
 | [Editor basics](Editor-Basics) | Navigate, select, place and save level elements. |
-| [Terrain and materials](Terrain-and-Materials) | Paint shapes and configure reusable terrain materials. |
+| [Terrain and materials](Terrain-and-Materials) | Create/edit vector shapes, holes and reusable terrain materials. |
 | [Wall Tool](Wall-Tool) | Build rectangular walls with openings and optional collision. |
 | [Backgrounds and sky](Backgrounds-and-Sky) | Compose layers and configure the optional sky. |
-| [Lighting](Lighting) | Set up static terrain lighting, normals and visual bevels. |
+| [Lighting](Lighting) | Distinguish current vector rendering from cell lighting, normals and bevels. |
 | [Database](Database) | Edit supported reusable definitions through shared documents. |
+| [Prefab readiness](Prefab-Readiness) | Understand database-first grouping and live-terrain boundaries. |
 
 ## Gameplay systems
 
@@ -72,6 +73,8 @@ Read the vision, future direction, history and credits.
 | [About PowerSurge](About-PowerSurge) | Read the project introduction and long-term vision. |
 | [Roadmap](Roadmap) | Review planned and incomplete integrations. |
 | [Project history](Project-History) | Understand the proof-of-concept stages and changed decisions. |
+| [Terrain geometry history](Terrain-Geometry-Research) | Read earlier terrain research without treating it as current guidance. |
+| [AI usage policies](AI-usage-policies) | Read the project author’s published policy. |
 | [Sources and licenses](Sources-and-Licenses) | Find authoritative notices and attribution guidance. |
 | [External sources](external-sources) | Read the existing upstream project credits. |
 

@@ -19,6 +19,14 @@ PowerSurge is a native C/C++ engine derived from Open Surge, with bounded BOR-in
 
 Definitions and instances have separate identities. A source record ID is not a live actor lifetime ID; a player's inventory is not owned by whichever model happens to be controlled. Registered references do not bypass runtime eligibility or ownership.
 
+## Vector geometry and derived runtime data
+
+New levels author versioned vector shapes, transforms, contours, holes and editable Bézier nodes. Valid coverage produces drawing triangles and separately sampled native collision masks. Shape identity and authored nodes remain the source; masks are derived collision data, not a second hand-edited terrain model.
+
+The editor keeps an invalid geometric draft separate from its last valid published terrain. Valid edits stage the replacement scene before committing history; failed staging retains the previous state. Save refuses invalid topology and conflicting external file changes. Source saving, material records and gameplay progress remain separate ownership boundaries.
+
+The current vector visual path uses material color/tint with shape brightness. Cell-terrain lighting/bevel caches are another renderer path, not inherited vector behavior. Legacy route partitions are inactive; visual Z-layer is separate from solidity. Recent shared render-queue changes require integrated verification.
+
 ## Data flow
 
 Creators edit shared drafts, validate and save source records. A fresh session/test builds its catalog from saved content. Gameplay instances consume that catalog and own mutable state. Presentation reads results and emits owned requests; supported persistence captures selected values for later reconstruction.
@@ -33,4 +41,4 @@ EasyRPG supplies reference workflows and historical tooling, not an embedded map
 
 Current native lab execution requires no Python or external test framework. Documentation work does not change runtime contracts or accept experiments. See [Building](Building), [Testing](Testing), and [Sources and licenses](Sources-and-Licenses).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

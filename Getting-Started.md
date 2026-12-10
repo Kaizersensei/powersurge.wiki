@@ -8,7 +8,7 @@ This guide takes you from the main menu to a small saved level and an isolated p
 
 Start the application and choose **Editor** from the main menu. The editable bundled project opens in spatial editing mode. **F12** switches between editing and play; **F10** opens the database. **F1** shows searchable editor commands and quick tips.
 
-The bundled project is editable content inside the application installation. **Rebuilding the application replaces the build folder, including bundled edits and saves.** Use an independent project for work you want to keep.
+The bundled project is editable content inside the application installation. Use an independent project for work you want to keep. The current build script stages a replacement, preserves user-owned/modified files and retains the previous installation; keep separate backups and see [Building](Building). Older instructions that say every rebuild simply deletes all bundled edits are superseded.
 
 ## 2. Create an independent project
 
@@ -22,20 +22,24 @@ Before changing projects, save or discard existing terrain, placement and databa
 
 1. In the database, choose **Levels**, then **New level...**. Project creation opens the database; use F10 to open it if needed.
 2. Set **Name** to `Practice room` and **Stable key** to `practice-room`. Leave the organizational parent empty for this example.
-3. Choose **Create level**. The project receives a new level and its one-level starter sequence.
+3. Choose **Create level**. The project receives a **vector-terrain** level with a removable starter floor and its one-level starter sequence. The player and terrain use world origin 0,0; no cell/vector choice is required.
 4. On the new level record, choose **Open for spatial editing...**, then confirm with **Open source**.
 
 Use a unique key if `practice-room` already exists. Stable keys use 1–48 lowercase letters, digits or hyphens and begin with a letter. Creation writes the new source records immediately; it is separate from undoing a brush stroke or an ordinary record edit.
 
-The new scene has a player, camera, shared runtime setup and a safe starter floor. Close the database with **Close database** or F10 to work on the level canvas. Keep the floor while learning the tools. You do not need to recreate the common gameplay services in each level.
+The new scene has a player, camera, shared runtime setup and a safe vector starter floor. The creation dialog may still describe a cell-terrain level; that caption is older than its current output. Close the database with **Close database** or F10 to work on the level canvas. Keep the floor while learning the tools. You do not need to recreate the common gameplay services in each level.
 
 ## 4. Shape and decorate the level
 
-Choose a registered material in the **Materials** palette, then use the terrain tool to extend the floor. Drag to paint; right-drag erases. Shift plus two clicks draws a straight line. Esc or right click cancels an unfinished line.
+Choose **Terrain** and use the floating **Shape tools** palette that appears. Set **New shape**, and choose **Rectangle** plus a registered material. Click two opposite corners to add an independent platform. Keep Solid collision enabled for a platform that should support the player. Esc/right click cancels an unfinished shape.
 
-Middle drag pans, Ctrl+wheel zooms, and middle click samples the active tool's target. Click an entity or decoration palette entry to arm placement, or drag it onto the level and release to place one instance. Undo is available for supported edits.
+Use **Pick** to select the platform, move it or change its Material, Filled/Solid collision, Z-layer and Brightness. Enable **Edit points** to reshape its nodes and Bézier handles. Multipoint closes with Enter or Finish shape; Line and Freehand are explicit tools that generate closed outlines.
 
-Continue with [Terrain and materials](Terrain-and-Materials), [Wall Tool](Wall-Tool), or [Backgrounds and sky](Backgrounds-and-Sky) when the small scene works. Keep spatial placement in the level editor and reusable definitions in the [Database](Database).
+The vector workflow replaces the old brush paint/erase and Shift-line instructions. In Pick, Shift-click inserts a point, Ctrl-click removes one, and Alt-drag cuts an eligible selected shape. For a first scene, use a rectangle and ordinary move/point edits before attempting cuts or deformation.
+
+Middle drag pans and Ctrl+wheel zooms. Objects/decorations keep their placement palettes. Choose a material in the Terrain palette for the next shape; change an existing shape through its inspector, not material drag/drop.
+
+Continue with [Terrain and materials](Terrain-and-Materials) for holes, hollow outlines, multi-selection and the vector renderer's limits. [Walls](Wall-Tool) and [backgrounds](Backgrounds-and-Sky) remain separate workflows; cell-lighting effects are not automatically vector effects.
 
 ## 5. Save the project
 
@@ -53,4 +57,4 @@ The retained source database still edits source definitions during a test. It is
 
 You now have an independent project, a saved authored level and a way to test it without using normal game progress. To connect more scenes, continue with [World exploration](World-Exploration).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

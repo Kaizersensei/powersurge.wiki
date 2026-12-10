@@ -4,6 +4,12 @@
 
 PowerSurge has an opt-in static terrain-lighting pass and a normal-map comparison study. Both use the same surface-lighting function. Visual lighting and bevels do not change collision or establish gameplay visibility for AI.
 
+## Vector terrain scope
+
+New vector levels currently render world-aligned repeating material color/tint plus per-shape brightness. They do **not** evaluate the cell renderer's normal maps, static-light profiles, bevel relief or material blending. The same saved material fields can exist without those vector bindings.
+
+The setup and bevel instructions below apply to the existing **cell-terrain renderer and surface study**. A vector level referencing a static profile does not make that pass run. Use [Terrain and materials](Terrain-and-Materials) for the current vector workflow; porting the effects is remaining integration work.
+
 ## Light terrain
 
 1. In **F10**, choose a level Lighting profile with the **Static** driver.
@@ -33,4 +39,4 @@ Calendar/weather-driven terrain illumination, point/spot placement, cast shadows
 
 See [Backgrounds and sky](Backgrounds-and-Sky), [Terrain](Terrain-and-Materials), and [Feature status](Feature-Status).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

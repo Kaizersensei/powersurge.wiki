@@ -12,6 +12,12 @@ In **Database > Backgrounds**, create a composition for the owning level. Resolv
 
 A missing attachment retains the legacy background. An explicitly empty composition intentionally has no authored layers. Existing levels are not migrated automatically.
 
+## Separate background ownership
+
+Managed compositions now render as backgrounds. Older stored `pass` metadata is retained but ignored; there is no active managed foreground-pass switch. Legacy `.bg` scripts keep their distinct loader behavior.
+
+Sky and background compositions are independent from vector terrain and level-element prefabs. They are not flattened into a terrain prefab. New vector starters align the sky attachment's world origin with their zero-based scene; opening an old project does not rewrite its attachment.
+
 ## Arrange layers
 
 Add, duplicate, remove and reorder placements. A placement references a shared template and stores sparse overrides. Effective values follow **template defaults → placement overrides → runtime overrides**. Editing a shared template can affect multiple placements.
@@ -30,6 +36,6 @@ Calendar time controls celestial phase. Cloud movement uses simulation-time delt
 
 This is not an Earth ephemeris. Lunar phase/orbit, stars, multiple cloud layers, cast shadows and sky-driven terrain lighting remain later work. Rotation, mirrored layer scale and custom background shaders are not exposed by the current background adapter.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.
 
 Sky is an independent in-engine system. Background compositions are separately reusable layer definitions, not members of level-element prefabs. Managed background pass metadata from older records is retained but ignored; all managed layers render as backgrounds. Legacy `.bg` scripts retain their separate loading path.

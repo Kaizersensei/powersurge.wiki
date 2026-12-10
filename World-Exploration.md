@@ -20,8 +20,10 @@ Organizational parent links do not inherit geometry, weather or music. A reusabl
 1. Save/discard existing database drafts, save spatial edits and stop an active test.
 2. In the database, open it with F10 if needed, choose **Levels > New level...**.
 3. Enter a display **Name** and a unique **Stable key**. Keys use 1–48 lowercase letters, digits or hyphens, beginning with a letter. An organizational parent is optional.
-4. Choose **Create level**. This publishes a source scene, cell-terrain document, level record and one-level starter sequence using shared materials and runtime setup.
+4. Choose **Create level**. This publishes a source scene, vector-terrain document, level record and one-level starter sequence using shared materials and runtime setup. The removable starter floor and player use world origin 0,0.
 5. Choose **Open for spatial editing...** and confirm **Open source**. Close the reopened database with **Close database** or F10 to edit the scene on the native level canvas.
+
+The current New level workflow has no terrain-model selector; an older cell-terrain caption can still appear. Existing scenes are not converted. Vector shapes are edited through Shape tools, Pick and contour points rather than the older brush paint/erase workflow. See [Terrain and materials](Terrain-and-Materials).
 
 Creation preserves existing files and uses new identities. It is an immediate structural change, not an ordinary record undo step. If recovery is reported, resolve the interrupted operation before saving/testing again. Deletion, structural scene-path moves and independently creating arbitrary new sequences are not exposed by this workflow.
 
@@ -63,4 +65,4 @@ Build two connected scenes with one supported progression condition and a reacha
 
 Large-world streaming, procedural generation, expanded gameplay-camera tools, riding/taming and multiplayer travel are not established as completed features. Continue with [Saves and checkpoints](Saves-and-Checkpoints), [Testing](Testing), and [Roadmap](Roadmap).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

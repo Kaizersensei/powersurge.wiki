@@ -1,5 +1,7 @@
 # Terrain geometry research
 
+For the current creator workflow, read [Terrain and materials](Terrain-and-Materials), [Getting started](Getting-Started), and [Feature status](Feature-Status). This page retains historical research and successive checkpoints; earlier “not connected,” open-path and route descriptions are not current instructions.
+
 > Earlier dated entries below are historical development notes. The current editor uses closed vector shapes, editable points, multi-selection and per-shape brightness; older entries describing unconnected or open-path prototypes are superseded. Legacy green/yellow collision routes are inactive; earlier route references below are historical.
 
 InfiniBoard is a useful reference for vector-shape editing workflows. This is a source review, not a claim that the features below are already present in PowerSurge.

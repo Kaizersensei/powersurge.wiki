@@ -14,13 +14,19 @@ The inspector supports source margins and nine independent source cells. Corners
 
 ## Openings and collision
 
-Use **Draw opening** for a door or window, then refine its local position and size numerically. An opening subtracts only from its owning wall, both visually and from its optional collision. It does not erase another wall or terrain behind it. Transparency and drawing plane do not imply solidity.
+Use **Draw opening** for a door or window, then refine its local position and size numerically. An opening subtracts only from its owning wall, both visually and from its optional collision. It does not erase another wall or terrain behind it. Transparency and visual Z-layer do not imply solidity.
 
-Collision uses the existing native terrain routes. Box2D props, acoustic blocking and light blocking need separate adapters; enabling native wall collision does not establish those behaviors.
+Solid walls use shared native terrain collision; the former green/yellow route partitions are inactive. Box2D props, acoustic blocking and light blocking need separate adapters; enabling native wall collision does not establish those behaviors.
 
 ## Rendering
 
 Visible nine-patch pieces are submitted in per-wall batches; off-screen walls are culled before their pieces are inspected. Unchanged source images and geometry are reused during preview staging. This source change awaits interactive verification.
+
+## Current world ordering and vector boundary
+
+Current source exposes world **Z-layer 0–1** and individual wall ordering in the shared queue. Actor sprites default to0.5; equal-Z priority is actor, then terrain, then decoration. Existing out-of-range values are retained until edited. Recent nine-patch clipping and common ordering changes require integrated verification.
+
+Walls remain a separate nine-patch/level-record workflow. Vector shapes do not yet replace this tool, its source patches or openings. [Prefab readiness](Prefab-Readiness) records the database and migration work required before unifying them.
 
 ## Preview and save
 
@@ -30,6 +36,6 @@ Valid inspector edits preview after a short interval; **Preview** refreshes expl
 
 Esc/right click cancels the current gesture. Middle click samples, middle drag pans, and Ctrl+wheel zooms. Limits include 128 walls per level, 16 openings per wall and 4096-pixel wall dimensions. Irregular shapes, rotation and deformation remain planned.
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.
 
 Legacy collision-route values in existing records are retained but inactive. Solid elements use shared collision; Z-layer controls visual ordering.

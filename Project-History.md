@@ -16,6 +16,12 @@ The current PowerSurge repository adopted an accepted native baseline and select
 
 Later work added persistent source projects, static terrain lighting, visual bevels, sky/background composition and rectangular walls. Source assets now use organized image/audio folders. Existing creator projects remain independent of that bundled-source reorganization.
 
+## Vector terrain transition
+
+In December2026, new-level creation and the maintained starter moved from cell-coverage painting to closed vector shapes around world zero. Point/curve editing, holes, explicit area operations and deformation now drive the source-authoring workflow. Native collision remains derived from geometry.
+
+The older cell lighting/bevel renderer remains available on its own path; it is not automatically a vector effect. Later source work also retired green/yellow route partitions and old foreground switches in favor of shared collision and world Z ordering. Existing project files are preserved rather than rewritten by this change.
+
 ## Decisions that changed
 
 - Compact selected-progress reconstruction replaced a mandatory full-world snapshot target.
@@ -26,4 +32,4 @@ Later work added persistent source projects, static terrain lighting, visual bev
 
 History preserves these distinctions without copying source experiments, private inventories or raw validation records. Continue with [Getting started](Getting-Started), [Feature status](Feature-Status), and [Sources and licenses](Sources-and-Licenses).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.

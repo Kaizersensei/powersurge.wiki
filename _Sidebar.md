@@ -14,6 +14,7 @@
 - [Backgrounds and sky](Backgrounds-and-Sky)
 - [Lighting](Lighting)
 - [Database](Database)
+- [Prefab readiness](Prefab-Readiness)
 
 ### Gameplay systems
 
@@ -42,6 +43,9 @@
 - [About PowerSurge](About-PowerSurge)
 - [Roadmap](Roadmap)
 - [Project history](Project-History)
+- [Terrain geometry history](Terrain-Geometry-Research)
 - [Sources and licenses](Sources-and-Licenses)
 - [External sources](external-sources)
-- [AI Usage policies](ai-usage-policies)
+- [AI Usage policies](AI-usage-policies)
+
+<!-- Navigation updated by Wiktor, 10 December 2026. -->

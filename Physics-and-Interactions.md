@@ -18,10 +18,14 @@ The lab rebuilds its terrain contour snapshot after level editing. Active-gamepl
 
 Native Wall Tool collision does not automatically supply a Box2D collider. Visual terrain bevels do not change physical geometry. Material images do not imply friction, buoyancy, damage, flammability or acoustic properties.
 
+## Vector terrain boundary
+
+Vector authoring produces native actor collision from valid shape coverage. It does not by itself establish Box2D terrain synchronization, actor physics switching or reciprocal prop support. Do not treat the older prop course's contour snapshot as proof that every vector edit reaches Box2D. See [Terrain and materials](Terrain-and-Materials).
+
 ## Planned integration
 
 Actors need a single authoritative motion controller at a time. A future physics-mode handoff must retain identity, action state and progression without competing transform writers. General physics object/prefab authoring, jointed constructions and combat-to-physics formulas require stable definitions and demonstrated consumers.
 
 Riding, player-owned taming, water/buoyancy and material reactions remain future work. Earlier isolated proofs are not evidence that these systems are ready for a game. See [Feature status](Feature-Status) and [Roadmap](Roadmap).
 
-Documentation: Wiktor · 3 December 2026.
+Documentation: Wiktor · 10 December 2026.
