@@ -86,3 +86,9 @@ The editor toolbar displays the selected or prepared element's Z and brightness 
 
 
 Level Z-layers use 0–1 for editable world elements; actor sprites default to 0.5. At equal Z-layer, actors draw above terrain, which draws above decorations. Existing out-of-range authored values are retained until edited. Values above 1 are reserved for UI/HUD conventions. This ordering change requires in-application verification. Signed: President.
+
+### Decoration movement and history
+
+In source, Pick can drag a selected decoration using the current grid; Escape or right click cancels the gesture. The decoration inspector can edit X and Y in pixels. Completed movement is a placement-history action, and undo/redo of placement actions marks the level as changed even after a save. These changes await a new build and interactive verification. Terrain, placement and wall/database histories remain separate; this is not yet a unified chronological history across all surfaces.
+
+Signed: President.
