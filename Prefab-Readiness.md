@@ -871,3 +871,25 @@ Scene-tree row context menus expose Group, Duplicate and Delete where supported;
 Scene-tree context eligibility now follows its highlighted rows and displays the selected count. The tree explains edit blocks caused by read-only levels, external changes, recovery or a pending prefab placement, with a record-review action for conflicts and recovery. Runtime UI verification remains pending. Signed: President.
 
 Scene-tree group context menus now use per-group popup identities to avoid duplicate ImGui item IDs. Runtime verification remains pending. Signed: President.
+
+Texture browsing and material validation now accept safe paths containing spaces and uppercase PNG extensions. Terrain material decoding retains transparency; runtime verification remains pending. The unified project folder and direct raw-texture palette are still in progress. Signed: President.
+
+The wall inspector now uses the editor grid, presents the chosen image beside its selector, and uses canvas rectangle placement and global editing controls. Existing independent-cell data is preserved until the user switches it to edge slicing. The Database has a separate menu and category navigation. Runtime verification remains pending. Signed: President.
+
+Project-root groundwork supports a flat content layout for manifest format 2 while retaining the existing format. Disposable test snapshots exclude local progress, application binaries and obsolete test folders. Default packaging and runtime verification remain pending. Signed: President.
+
+Game definitions and assets now share the game content source used by packaging. The installed runtime layout and editor startup still require migration to remove the duplicate packaged content. Runtime verification remains pending. Signed: President.
+
+Packaging and application startup now target one project root in source. The build migration is designed to preserve older authored files and refuse conflicts. Runtime and migration verification are still pending. Signed: President.
+
+The clean starter build is assembled from project source without carrying previous build contents. Test-only scenes are excluded; the starter keeps its gameplay setup, starter terrain and selected-character start. The earlier installation is retained separately as a recovery backup. Runtime verification remains pending. Signed: President.
+
+The starter and playable entry now use separate terrain documents, avoiding a startup registry conflict. A startup diagnostic reached the title scene; interactive verification remains pending. Signed: President.
+
+Terrain texture selection now discovers project PNGs recursively, and Refresh Assets rescans them. Wall texture dropdowns show thumbnails in their lists. Larger terrain PNGs are no longer rejected by the former small image-size caps. The a18 editor starts successfully; interactive verification remains pending. Signed: President.
+
+Editor image discovery now uses a project-local cache and loads decoration images on demand. A visibility lookup fix for large decorations and smoother presentation-scene transitions are awaiting interactive verification. For routine artwork, dimensions at or below 1024 x 1024 are recommended; larger images remain supported. Signed: President.
+
+Decoration quarter-turns, independent random horizontal/vertical flips and random rotation are implemented in source, including prefab capture. The main editor palettes retain their last choice and position. Interactive verification is pending. Signed: President.
+
+Decoration rotation is routed by the active Pick or Decoration tool. Scene-tree Categories view has category locks for viewport selection and dragging, with CC0 chest artwork by Blarumyrran, modified by Gaurav. These controls are awaiting interactive verification. Signed: President.

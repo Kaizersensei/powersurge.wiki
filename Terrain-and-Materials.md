@@ -67,9 +67,9 @@ Palette selection prepares a material for the **next** vector shape. Change an e
 
 **Database > Terrain** owns reusable libraries. Select a library and material, edit its supported color texture/tint, validate and save the library. **Scan project textures**, **Filter texture paths** and **Choose texture** select existing project PNGs; selecting a file does not create a material. **Add material > Add material to draft** appends a copy with a unique key/name, preserving existing identities and ordering. Save validates project-wide references and uniqueness.
 
-The attached library and registered shared-palette libraries supply the vector palette. Image files alone do not register materials. Current color images are compatible opaque PNGs up to 1024 pixels per dimension; used textures have an 8M-pixel aggregate budget. Nonopaque/oversized inspection assets remain separate from registered fills.
+The vector palette includes registered library materials and recursively discovered PNG images in the project texture folders. Discovered images receive stable path-based material identities. Refresh Assets checks for changes. Compatibility depends on the image and graphics hardware; sizes above 1024 pixels are discouraged.
 
-The vector renderer currently uses world-aligned repeating color textures/tint and **Brightness 0–15**. It does not evaluate the older cell renderer's normal maps, static lighting, bevels or material blending. Stored material fields are not proof those effects are bound. **Reload materials** refreshes current-session images without changing geometry/collision; definition changes require a fresh saved-source test.
+The vector renderer currently uses world-aligned repeating color textures/tint and normalized **Brightness**: 0 is black, 1 is unchanged and values above 1 boost brightness. Existing 0–15 values are converted when read. It does not evaluate the older cell renderer's normal maps, static lighting, bevels or material blending. Stored material fields are not proof those effects are bound. **Reload materials** refreshes current-session images without changing geometry/collision; definition changes require a fresh saved-source test.
 
 Current source exposes **Z-layer 0–1**, with actor sprites defaulting to 0.5. At equal Z, actor priority is above terrain, then decoration. The latest common ordering/brightness changes need integrated verification. Legacy green/yellow collision routes are inactive; collision remains separate from visual Z.
 
@@ -82,3 +82,5 @@ Terrain edits use the spatial authoring history; material records use shared dat
 Grouping, linked prefabs, general non-destructive Boolean groups, vector material effects and broader performance/interaction coverage remain work in progress. See [Prefab readiness](Prefab-Readiness), [Lighting](Lighting), [Editor basics](Editor-Basics), and [Testing](Testing). [Terrain geometry history](Terrain-Geometry-Research) preserves earlier development stages, including superseded open-path experiments.
 
 Documentation: Wiktor · 10 December 2026.
+
+Future terrain-shape work: optionally move a shape along an authored path or a path calculated from a preset. Rendering, collision and any prefab membership must remain synchronized; path authoring and runtime behavior are not yet specified or implemented. Signed: President.

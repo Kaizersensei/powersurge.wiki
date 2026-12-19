@@ -62,7 +62,7 @@ Further overlap-selection improvements, organizational groups, prefab editing an
 
 ## Scene tree and vector selection
 
-Use **View > Scene tree** to show the floating tree. Its supported terrain, object, decoration and wall entries select their corresponding element; terrain entries expose Duplicate/Delete actions. Organizational hierarchy and a general cross-type prefab selection system are not implemented by this tree.
+Use **View > Scene tree** to show the tree. Hierarchy and Categories views offer different ways to locate supported level elements. Hierarchy entries can be grouped and provide context actions; use Ctrl or Shift to extend a selection. Prefab capture currently has limits on which element types it retains, so check the warning before saving a group.
 
 In Pick, drag a terrain shape to move it. Drag empty space for a terrain marquee based on bounding-box intersection. The inspector shows shared fields and marks differing values. Moves and common-property edits apply through a single transaction. **Duplicate (+grid)** makes an independent shape; it does not create a linked prefab.
 
@@ -74,15 +74,15 @@ Pick on empty space or the **Deselect** control clears the inspected selection. 
 
 ## Palettes and asset refresh
 
-Terrain exposes registered materials and the floating **Shape tools** palette; Objects exposes placeable objects; Decoration exposes registered decoration images. Search and folder/category filters narrow the corresponding palette. Events uses the current event-anchor workflow rather than a generic event-template library.
+Terrain exposes registered and project-discovered materials and the floating **Shape tools** palette; Objects exposes placeable objects; Decoration exposes project decoration images. Search and folder/category filters narrow the corresponding palette. Events uses the current event-anchor workflow rather than a generic event-template library.
 
-**File > Refresh Assets** rescans active project image lists. Decoration files and registered terrain materials remain distinct: a new PNG does not itself become a terrain material. Refresh does not replace existing image pixels or install a changed definition snapshot. See [Projects and assets](Projects-and-Assets).
+**File > Refresh Assets** rescans active project image lists. Decoration and terrain texture images are discovered from their respective project folders. Refresh updates asset lists; changes to registered definitions may require a fresh saved-source test. See [Projects and assets](Projects-and-Assets).
 
 The current source implements these controls, while recent layout, brightness and shared-Z changes still need integrated interaction checks in a matching build.
 
 Documentation: Wiktor · 10 December 2026.
 
-The editor toolbar displays the selected or prepared element's Z and brightness when those values are available. Mixed terrain selections show multiple values. Vector terrain shapes have an editable brightness from 0 to 15; older shapes default to 15. Actor brightness is not an editor property. Signed: President.
+The editor toolbar displays the selected or prepared element's Z and brightness when those values are available. Mixed terrain selections show multiple values. Terrain, decoration and wall brightness use 0 for black, 1 for the original brightness and values above 1 for a boost; old 0–15 values are converted on load. Actor brightness is not an editor property. Signed: President.
 
 
 Level Z-layers use 0–1 for editable world elements; actor sprites default to 0.5. At equal Z-layer, actors draw above terrain, which draws above decorations. Existing out-of-range authored values are retained until edited. Values above 1 are reserved for UI/HUD conventions. This ordering change requires in-application verification. Signed: President.
@@ -92,3 +92,5 @@ Level Z-layers use 0–1 for editable world elements; actor sprites default to 0
 In source, Pick can drag a selected decoration using the current grid; Escape or right click cancels the gesture. The decoration inspector can edit X and Y in pixels. Completed movement is a placement-history action, and undo/redo of placement actions marks the level as changed even after a save. These changes await a new build and interactive verification. Terrain, placement and wall/database histories remain separate; this is not yet a unified chronological history across all surfaces.
 
 Signed: President.
+
+Numeric inspector controls include step buttons where available; Ctrl selects the larger step and direct entry remains available. Focused terrain shape and operation dropdowns, scene-tree view, prefab categories, and terrain/decorations folder filters support arrow keys, and scrolling over them changes the selection. Supported dropdowns inside an active dialog follow the same rules; controls behind another popup do not change. These additions await interactive verification. Signed: President.

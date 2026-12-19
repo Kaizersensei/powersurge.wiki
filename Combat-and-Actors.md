@@ -27,3 +27,9 @@ Ordered families, inherited defaults and family interaction rules are planned. F
 See [Movement and input](Movement-and-Input), [RPG systems](RPG-Systems), and [Roadmap](Roadmap).
 
 Documentation: Wiktor · 3 December 2026.
+
+## Planned traversal
+
+Climbable walls are planned as an optional object and actor interaction. An eligible actor can stick while pressing against a climbable wall and let go by moving away. Climbing controls, eligibility and interaction with the movement controller remain to be designed; this is not yet a runtime feature.
+
+Signed: President.
