@@ -27,5 +27,3 @@ Check the [current engine status](Engine-Status-2026-12) and [actor standards re
 | [About the project](Documentation#about-the-project) | Read the vision, future direction, history and credits. |
 
 The [complete documentation index](Documentation) lists every topic. Read [About PowerSurge](About-PowerSurge) for the project vision or [Sources and licenses](Sources-and-Licenses) for attribution and notices.
-
-Documentation navigation: Wiktor · 3 December 2026.
