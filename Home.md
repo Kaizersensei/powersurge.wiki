@@ -13,7 +13,7 @@ PowerSurge is a 2D game engine and authoring toolkit for responsive movement, br
 2. [Create a durable project](Projects-and-Assets) and organize its content.
 3. Learn [editor navigation and placement](Editor-Basics), then explore the topics below.
 
-Check [Feature status](Feature-Status) for what is available and its limits. Planned work is collected in the [Roadmap](Roadmap); earlier stages are covered in [Project history](Project-History).
+Check the [current engine status](Engine-Status-2026-12) and [actor standards research brief](Actor-Standards-Research-Brief), [unified actor architecture](Unified-Actor-Architecture), [unified actor implementation ledger](Unified-Actor-Implementation-Ledger) for the latest planning snapshot. Check [Feature status](Feature-Status) for what is available and its limits. Planned work is collected in the [Roadmap](Roadmap); earlier stages are covered in [Project history](Project-History).
 
 ## Browse the documentation
 

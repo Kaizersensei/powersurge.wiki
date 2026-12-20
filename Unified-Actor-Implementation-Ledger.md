@@ -1,0 +1,108 @@
+# Unified actor implementation ledger
+
+This ledger reconciles the [Unified Actor Architecture design](Unified-Actor-Architecture) of 20 December 2026 with source evidence. **Direction is not implementation.** Read-only BOR actor diagnostics are in progress; they are not a completed generic lifecycle, actor registry, debugger or configurable ownership system. Status reflects static source inspection unless a test is explicitly identified. No build or runtime acceptance is implied.
+
+## Ownership correction
+
+The new architecture supersedes earlier claims that inventory must belong to a player or progression must belong to a character. Current services implement player-owned inventory and character-specific progression in supported paths; those are existing implementation behavior and possible editable reference configurations. The agreed direction makes ownership and persistence configurable, with optional inventory, progression, currency and other systems. Migration and compatibility require separate design and verification.
+
+## Evidence and reconciliation
+
+| Area | Source evidence and status | Remaining work / verification |
+| --- | --- | --- |
+| Actor and script boundary | **Partial:** `src/scripting/actor.c` binds SurgeScript `Actor` as a rendering/animation component. `assets/game/scripts/bor.ss` composes that with `BORController`; `src/bor/bor_bridge.c` exposes bounded native controller operations. | Define general definition, instance, character, player, placement and resource identities without renaming or duplicating the existing visual component. Preserve one motion authority. |
+| Health and lifecycle | **Conflict with general direction:** `src/bor/bor_core.c` requires a valid idle animation in `bor_init`, refuses ordinary actions for zero-health/dead actors, and the BOR bridge hides its dead sprite after a delay. | Every general actor needs health/integrity and explicit damage/death permissions. Specify alive, hurt, die, dead, kill, revive, spawn, despawn, respawn, restore and destroy; death does not itself mean disappearance. Support nonanimated actors and missing death animations. Existing BOR behavior remains an adapter to reconcile, not a universal model. |
+| Damage and rewards | **Partial:** `bor_damage_with_bonus` reports defeat on a positive-to-zero health transition and rejects repeat hits on dead targets. | Preserve once-only outcomes and avoid duplicate rewards. General damage, hurt, interruption, force, immunity and death permission must remain distinct and configurable. |
+| Player, character and data ownership | **Current service behavior:** supported inventory and learning paths use player/character-specific ownership. **Planned:** configurable value ownership and persistence. | Map owners and consumers, identify migration and save implications, and preserve existing progress. Do not copy fixture ownership into the core actor definition. |
+| Movement and physics | **Partial:** the native platform controller and `.physics` profiles provide existing movement; BOR can request motion. Box2D props are experimental. | Keep one authoritative movement owner; design explicit handoffs and collision capabilities. A visual animation fallback never grants movement. |
+| Script operations and debug | **Partial:** native `BORController` bindings provide specific calls. The event editor currently labels arbitrary script execution unbound, and `src/scripting/console.c` leaves `Console.readline` unimplemented. A command console is not established. Mech and Atlas implemented read-only copied live-BOR snapshots and their diagnostics display in source; syntax checks passed, while linked-build and interactive verification remain pending. | Reconcile script operation exposure, typed parameters/returns, descriptions, units, side effects and safe lifetime handling. Diagnostic snapshots must not be presented as generic actor lifecycle or editable commands. |
+| Authoring and spawners | **Partial:** the editor and shared drafts support selected services; the bundled non-roster actor template registry has no definitions. | Design reusable modules/classes and owner-aware overrides before an indexed registry; define spawner eligibility and visible unresolved overrides. Respect the separate prefab pause. |
+| Tests and evidence | **Scoped:** `src/bor/bor_core_test.c` targets the kernel; `src/bor/bor_bridge.c` includes historical in-engine scenario ticks for several services. | Determine which scenarios run in current packaging and add meaningful focused and connected checks. Historical fixtures and source controls alone do not prove current integration. |
+
+## Verified adapter trace and tool research
+
+Mech traced the current BOR adapter and service seams in source. These are bounded implementation observations, not a generic actor contract:
+
+- `src/bor/bor_bridge.c` allocates a runtime lifetime for a live adapter slot. This identifies that live instance; it is not, by itself, a stable persistent world identity.
+- A fatal hit's result is passed to `bsl_host_combat_result` with source and target lifetimes, action and hit episode. In the existing `src/foundation/foundation_host.cpp` path, progression accepts the result only for bound participants with a roster-bound source; supported defeat rewards and loot then use the victim's model and lifetime. This is current service behavior, not a universal ownership or reward policy.
+- The current controller destructor unbinds its lifetime and tears down its actor resources. Host unbinding clears or retires associated conversation, interaction, placement, particle/acoustic, roster, action and progression bindings according to the existing service path. This cleanup is tied to actual unbinding, not proof that death must destroy a general actor.
+- Checkpoint reconstruction has a preparation/preflight and publish/commit sequence in the existing adapter and host. It must not be generalized into a claim that arbitrary persistent actors or retained dead states are already implemented.
+
+A general persistent death lifecycle needs an explicit adapter and agreed identity, reward, removal, restoration and ownership policies. Preserve the existing once-only and cleanup guarantees while those policies are reconciled.
+
+Atlas located OpenBORStats v0.67 packaged binaries, documentation and templates, but no Delphi source in those copies. The public [OpenBORStats repository](https://github.com/OpenBOR/OpenBORStats) contains Pascal/Delphi source; its correspondence to the examined v0.67 package and the exact applicable license remain unverified. The package license text contains an additional binary-release clause. Source correspondence and the scope and validity of relevant terms need review before integration or redistribution; these observations do not determine legal effect or permission. A representative enemy model includes frames, delays, offsets, boxes, attacks, movement and unknown/opaque directives; an importer must preserve or explicitly report unsupported directives rather than silently discard them.
+
+Signed: Scribe, based on Mech and Atlas source/reference review.
+
+## Confirmed health and kill rules
+
+For an actor that can receive damage but cannot die, use a very large health pool and restore it after each damage resolution so it does not reach zero. A system kill request takes priority; scripted kill requests are subject to resistances and immunities. These are confirmed direction, not yet proof that current BOR or generic actors implement the rules. Incoming immunity/resistance and trusted request provenance require actual consumers and validation; the existing BOR damage mask is not an incoming immunity contract.
+
+## Script metadata and frame-source evidence
+
+The inspected SurgeScript APIs expose function names and arity, not declared parameter/return types, descriptions, units or side-effect contracts. Rich command-browser metadata requires an explicit registration mechanism and must not infer types from names or arity. In the current BOR adapter, the velocity getters call a helper that updates cached adapter velocity, so they are not strictly side-effect-free.
+
+In one representative OpenBOR model, source inspection against pinned revision `b1676f9` found that animation setup clears prior collision lists and offsets, frame delay/offset/body/attack values persist until changed, an all-zero attack box is omitted by the clone check, and a sound request is cleared after its frame. See the [animation reset](https://github.com/DCurrent/openbor/blob/b1676f9/engine/openbor.c#L14635-L14677), [frame construction](https://github.com/DCurrent/openbor/blob/b1676f9/engine/openbor.c#L16937-L17000) and [zero-coordinate check](https://github.com/DCurrent/openbor/blob/b1676f9/engine/openbor.c#L7067-L7094). This is parser/source analysis, not a runtime test of the loose sample. Existing `BorFrame` stores one body and attack rectangle while the reference supports indexed collision lists and separate depth directions; unreviewed conversion could lose data. Other directives and timing semantics remain to be verified.
+
+## Legacy health arithmetic seam
+
+Combat and landing damage in the existing BOR adapter now call a shared, explicitly legacy health-arithmetic function. It preserves their different existing saturation behavior, existing training-dummy handling and combat reward/reaction ordering. The existing BOR core regression suite passed 167 checks, including focused arithmetic cases; the bridge passed syntax checking. A packaged build and gameplay checkpoint have not been run. This seam is not the confirmed non-dying policy, a generic damage authority, incoming immunity or a system/script kill API. Item effects, checkpoint bounds and reconstruction still need reconciliation before that policy can be supported consistently.
+
+## Shared declarations and live health capacity
+
+The foundation-side duplicate BOR header now forwards to the canonical BOR declaration rather than maintaining a second structure definition. An adapter accessor supplies live actor health capacity to supported item effects, UI/status and checkpoint checks/recovery; for now it returns the existing model health, so it does not implement a per-instance capacity or alter authored defaults, roster limits or save formats. The BOR core suite passed 169 checks; affected translation units passed syntax checks, and an isolated C/C++ link and heal/clamp/dead parity check passed. A packaged build and connected gameplay/checkpoint test remain pending.
+
+The confirmed non-dying policy still needs a single consistent damage resolution path, incoming immunity and trusted request provenance, a per-instance capacity policy, and checkpoint/roster reconstruction that can validate and restore it. Existing roster persistence restricts HP to one million; changing the ceiling or save format requires explicit compatible design, not an unchecked increase. The live accessor is a preparatory boundary, not evidence that these policies work.
+
+## Health-policy reconstruction trace
+
+Current actor initialization binds a newly allocated runtime lifetime after model initialization. Roster attach/detach carries HP, not a general per-instance health policy. Checkpoint capture currently records roster HP and selected service/loot state; non-roster actor HP is reconstructed from model defaults and selected receipts. Its prepare/commit path validates actor HP and stages bodies before publishing. The same actor reconstruction routine is also used by teleportation and calls `bor_init`, so actor-side state added without an explicit restoration plan could be cleared by a same-level teleport as well as a rewind. Cross-level travel recreates actors and does not currently carry arbitrary actor policy.
+
+Durable progress currently stores character HP, with an existing one-million HP roster-validation limit, but does not store general per-instance policy or stable world-actor differences. A future policy must define its owner and lifetime, jointly validate capacity and HP, preserve the old-format/default path, include the appropriate checkpoint snapshot and restore it atomically, and use stable logical identities for durable world state. Do not equate the current runtime lifetime or slot with persistent identity. Session-only behavior must not be presented as durable or silently discarded at travel.
+
+Trusted system kills and resistance-aware scripted requests require separate authorization paths and one accepted defeat/reward event; a caller-supplied script boolean must not grant system authority. The current outgoing damage mask is not an incoming immunity contract. These are prerequisites for implementing the confirmed rules, not completed features.
+
+## Baseline verification gaps
+
+The existing BOR gameplay, checkpoint and teleport scenarios are compiled into the engine and exercise bounded ownership, temporary/permanent rewind, same-level travel and some failure paths. Their historical fixture levels and launch configuration are not present in the clean starter package, so they are not currently a verified one-command isolated checkpoint. Do not run them against normal progress or restore old laboratory content to the product merely to make them launch.
+
+The current source audit found no explicit checked-in roster tests for 0, 1, 1,000,000 and 1,000,001 HP, attach/detach/rebind and failed-restore atomicity, nor fixed version-1/version-2 progress-codec golden inputs. A temporary native check of the existing roster passed for 1,000,000 accepted, 1,000,001 and negative values rejected without altering prior state, selected zero denied, and attach/detach/rebind behavior. It is not a permanent in-engine regression or a save/reconstruction test. These remaining gaps are not proof the code fails. Before changing capacity or persistence, add focused in-engine checks and a disposable connected scenario that exercise old/new save compatibility, missing/corrupt input, same-level teleport, temporary/permanent checkpoints and failure without modifying normal progress or authored levels.
+
+## Candidate first opt-in lifecycle slice
+
+The following is a **candidate for reconciliation**, not implemented behavior or an approved general actor design. Mech's source trace identifies an opportunity to study an opt-in BOR-controller path while keeping `BorActor.health` the sole health owner for participating BOR instances. The existing fighter path and its default behavior must remain unchanged. Other actor kinds, including nonanimated actors, still need their own compatible integration design; this candidate does not define a universal schema or a second health authority.
+
+For an opted-in BOR actor, explore a single zero-health transition through **dying** to retained **dead**, with each transition occurring once and completion when no death animation exists. Health restoration and explicit revival remain separate. This does not imply death removes the instance. Existing fatal-hit and reward receipts must be preserved; scripted kill/reward behavior and durable logical identity are **unbound until designed**, not automatic consequences of this proposal. Despawn, destruction, checkpoint reconstruction and persisted state require explicit policies and adapters.
+
+Before implementation, resolve at least:
+
+- Damage-disabled actor health and the precise zero-health boundary outside the confirmed damageable/non-dying case.
+- Trusted system-versus-script request provenance, resistance evaluation, and how privileged system requests are exposed without giving ordinary scripts an implicit bypass.
+- Ordering and ownership of damage, fatal result, dying/dead transitions, presentation, emitted events and any reward.
+- Completion and interruption of missing, looping or invalid death animations, without granting abilities through visual fallback.
+- Healing while dying or dead, explicit revival requirements, repeated fatal requests and event reentrancy.
+- Restoration of retained dead state, identity and lifecycle across checkpoints and saves, including failure and migration behavior.
+
+Focused checks should cover each decision, repeated fatal hits and once-only outcomes, missing/looping animations, no implicit resurrection, and unchanged default BOR fighter behavior. A later connected test must also establish that actor removal, scene teardown, rewards and persistence do not duplicate or leave stale references.
+
+Signed: Scribe, based on Mech's lifecycle trace and proposed candidate.
+
+## Staged priorities
+
+1. Finish the source/ownership audit, including current lifetime handles, save/checkpoint ownership and bridge cleanup. Publish precise working, partial, missing, conflicting and unverified findings.
+2. Establish observable, read-only actor diagnostics using existing runtime authority. Verify snapshots and actor removal; do not make debug state another owner.
+3. Reconcile a generic actor health/lifecycle contract with the existing BOR adapter and SurgeScript operations. Decide permissions, death transitions, nonanimated fallbacks, identity and reconstruction before choosing implementation or storage; no standalone component is presumed to be the accepted solution.
+4. Design and validate reusable modules, declarations, override ownership and shared drafts. Then integrate state/animation, actions/effects and movement/collision through existing authorities.
+5. Add spawners and selected-value persistence with explicit IDs and owner/scope; connect existing gameplay services before general authoring or indexing.
+6. Demonstrate the connected single-player scenario, then expand coverage. Multiplayer, taming/mounts, prefab implementation and advanced specialized mechanics remain deferred.
+
+## Initial acceptance checks
+
+- A nonanimated lightbulb with health can become dead, stop emission and remain present; explicit despawn/destroy are separate. Missing death animation cannot strand the transition.
+- Repeated fatal hits yield one death/reward chain. Damage permission, indestructibility, healing and explicit revival remain separate. Verify behavior and compatibility for existing BOR actors rather than changing them implicitly.
+- A boulder can receive external physical displacement without gaining intentional locomotion or a second movement owner.
+- Script and debug requests use the same owned operations as gameplay; stale handles and scene teardown are safe. Read-only diagnostics do not modify gameplay.
+- Ownership-aware spawner overrides apply only to declared eligible properties; same-name unrelated properties stay separate, invalid overrides remain visible, and persisted values are restored according to their owner/scope.
+- In a connected single-player run, select/spawn/control, move/attack, defeat and receive one reward, collect/use an item, travel, checkpoint/respawn, save/reopen and switch actors without duplicate rewards or stale references.
+
+See [Actor standards research brief](Actor-Standards-Research-Brief), [Engine status](Engine-Status-2026-12), [RPG systems](RPG-Systems), and [Combat and actors](Combat-and-Actors). Exact contracts, schemas, API spellings and transition policies still require reconciliation. Signed: Scribe.

@@ -6,7 +6,7 @@ PowerSurge has native services for inventory, equipment, generic stats, learning
 
 ## Ownership and progression
 
-Players own inventory and agency. Characters own character-specific progression and learned abilities. Shared definitions describe reusable content without becoming live state. Switching a character must not transfer its earned values to a different character merely because both use the same model.
+Current supported services associate inventory with players and character-specific progression and learned abilities with characters. The newer unified actor direction makes ownership configurable; these existing service contracts are implementation behavior, not universal engine requirements. Shared definitions describe reusable content without becoming live state. See the [implementation ledger](Unified-Actor-Implementation-Ledger). Switching a character must not transfer its earned values to a different character merely because both use the same model.
 
 Stats have authored identities, bounds and optional growth. A game can use different measures or omit earned progression. Combat consumers use configured outputs rather than requiring every project to adopt universal armed/unarmed specialties. Equipment contributes effective modifiers separately from earned values.
 

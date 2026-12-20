@@ -94,3 +94,9 @@ In source, Pick can drag a selected decoration using the current grid; Escape or
 Signed: President.
 
 Numeric inspector controls include step buttons where available; Ctrl selects the larger step and direct entry remains available. Focused terrain shape and operation dropdowns, scene-tree view, prefab categories, and terrain/decorations folder filters support arrow keys, and scrolling over them changes the selection. Supported dropdowns inside an active dialog follow the same rules; controls behind another popup do not change. These additions await interactive verification. Signed: President.
+
+The wall texture picker remembers its last chosen image in the existing editor preferences and brings the selected thumbnail into view. If that image is unavailable, existing walls retain their saved references; the remembered choice can return when the image is available again. Picker memory has been confirmed in user testing; missing-file and refresh edge cases remain part of the broader checkpoint. Signed: President.
+
+When creating a background layer template, the image picker remembers its last image and filter in the existing editor preferences. It preselects the remembered image only if it exists in the current project; refresh after adding files. Picker memory has been confirmed in user testing; missing-file and refresh edge cases remain part of the broader checkpoint. Signed: President.
+
+The prefab palette remembers its search, category, scroll position, snap setting and last-used definition for the same project. Last used is informational: select or drag the prefab to begin placement. A missing category can be cleared by choosing All categories. This addition awaits interactive checkpoint testing. Signed: President.

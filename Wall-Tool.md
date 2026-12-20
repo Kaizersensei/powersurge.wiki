@@ -6,11 +6,11 @@ Walls are rectangular image-based elements with optional collision, nine-patch s
 
 ## Create and edit
 
-Open **Level > Wall Tool** or choose **Walls** on the toolbar. Select a PNG from the project's wall images, then choose **Add rectangle** or **Draw rectangle**. **Select / move** picks an existing wall; eight handles resize it. **Snap walls to grid** applies grid increments to movement and resizing.
+Choose **Walls** on the toolbar. The collapsible **Wall tools** window contains **Snap to grid** and the canvas tool selector; choose **Draw rectangle**, or **Draw opening** and its kind. **Select / move** picks an existing wall; eight handles resize it. The inspector retains texture, patch and selected-wall properties. The floating controls are a current-source change awaiting interactive verification.
 
-Add source images under `images/walls/` in your project and use **Refresh wall textures**. Engine source artwork belongs in `assets/game/images/walls/`; changing that source does not overwrite existing independent projects.
+Add source images under `images/walls/` in your project and use **File > Refresh Assets**. Engine source artwork belongs in `assets/game/images/walls/`; changing that source does not overwrite existing independent projects.
 
-The inspector supports source margins and nine independent source cells. Corners keep their frame size; centers and edges tile by default, with clipped final tiles. They can stretch explicitly. Set the wall's name, position, size, Z-layer and brightness. Walls use the shared level Z-layer ordering; the former foreground flag remains in existing data but no longer determines their rendering pass. Brightness 15 preserves the image; 0 is black.
+The inspector uses source margins to define the nine cells; older independently defined cells can be converted to edge slicing. Corners keep their frame size; centers and edges tile by default, with clipped final tiles. They can stretch explicitly. Set the wall's name, position, size, Z-layer and brightness. Walls use the shared level Z-layer ordering; the former foreground flag remains in existing data but no longer determines their rendering pass. Brightness 1 preserves the image, 0 is black, and values above 1 boost it.
 
 ## Openings and collision
 
@@ -30,7 +30,7 @@ Walls remain a separate nine-patch/level-record workflow. Vector shapes do not y
 
 ## Preview and save
 
-Valid inspector edits preview after a short interval; **Preview** refreshes explicitly. **Save level** or **Ctrl+S** saves the shared level record. Undo, recovery and conflict handling use that same document. Invalid shapes retain the previous active geometry and cannot be saved.
+Valid inspector edits preview after a short interval. **File > Save all level edits** or **Ctrl+S** saves the shared level record. Undo, recovery and conflict handling use that same document. Invalid shapes retain the previous active geometry and cannot be saved.
 
 **Save patch for texture** stores reusable slicing settings beside the selected project image. New walls use the patch; existing walls change only with **Apply saved patch**. Level saving remains separate. Legacy and organized image paths keep their own sidecar identity.
 

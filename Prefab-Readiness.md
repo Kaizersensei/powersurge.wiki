@@ -26,7 +26,7 @@ The dated development notes below describe successive stages and may be supersed
 | Actors, objects and helpers | Entity placements, registered instance defaults and overrides, event and teleporter references. | Remap internal IDs and links, validate external links, preserve behavior and distinguish authored state from live simulation. A visual image does not preserve gameplay. |
 | Physics and moving elements | Runtime object behavior and movement. | Parent attachments, child-local transforms, simulation ownership and serialization require explicit contracts. |
 | Sky and backgrounds | Engine sky service; separate reusable background layer compositions. | Keep independent from prefab content and level-element grouping. |
-| Tree, selection and inspector | Terrain selection and tree; separate object, decoration and nine-patch controls. | A Prefabs category for mixed-element groups, cross-type selection, hierarchy, pivot, grouped transactions, conflict recovery and locked-instance editing in the level workspace. |
+| Tree, selection and inspector | Terrain selection and tree; separate object, decoration and nine-patch controls. | General scene hierarchy and grouping, plus a separate prefab placement palette. Cross-type selection, grouped transactions, conflict recovery and locked-instance editing need continued verification; supported member types remain limited. |
 | Assets and database | Registered materials and objects coexist with path-backed images. | Define authoritative records, stable references, dependency closure, validation and migrations before binding new editor surfaces. |
 
 ## Inspector and status candidates

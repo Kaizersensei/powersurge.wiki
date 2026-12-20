@@ -41,6 +41,6 @@ See [Prefab readiness and inspector inventory](Prefab-Readiness) for the current
 
 ### Future prefab asset export
 
-The prefab editor should support exporting suitable decorative content as a static image, or separate subgroup images with a parent. Terrain always remains grouped live runtime geometry and is never flattened. Sky and background compositions are separate from level-element prefabs. Define the required database records, dependencies and migrations before binding these workflows.
+Prefab groups may eventually be exported as a flat image, or as subgroup images with a parent. A fully flattened image can include terrain visually, but an image alone does not carry collision or gameplay flags. Composite prefabs retain the collision shapes and flags of their members. Sky and background compositions are separate from level-element prefabs. Prefab work is paused while its workflow is reviewed; related data contracts and implementation remain to be decided.
 
 Signed: President
