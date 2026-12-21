@@ -69,9 +69,13 @@ Palette selection prepares a material for the **next** vector shape. Change an e
 
 The vector palette includes registered library materials and recursively discovered PNG images in the project texture folders. Discovered images receive stable path-based material identities. Refresh Assets checks for changes. Compatibility depends on the image and graphics hardware; sizes above 1024 pixels are discouraged.
 
-The vector renderer currently uses world-aligned repeating color textures/tint and normalized **Brightness**: 0 is black, 1 is unchanged and values above 1 boost brightness. Existing 0–15 values are converted when read. It does not evaluate the older cell renderer's normal maps, static lighting, bevels or material blending. Stored material fields are not proof those effects are bound. **Reload materials** refreshes current-session images without changing geometry/collision; definition changes require a fresh saved-source test.
+The vector renderer currently uses world-aligned repeating color textures/tint and normalized **Brightness**: 0 is black, 1 is unchanged and values above 1 boost brightness. Existing 0–15 values are converted when read. Receiving materials with a Static lighting profile can opt into vector normal lighting or the direct-light PBR preset. Cell contour bevels and cell material blending still use their own renderer. Stored material fields are not proof those effects are bound. **Reload materials** refreshes current-session images without changing geometry/collision; definition changes require a fresh saved-source test.
 
 Current source exposes **Z-layer 0–1**, with actor sprites defaulting to 0.5. At equal Z, actor priority is above terrain, then decoration. The latest common ordering/brightness changes need integrated verification. Legacy green/yellow collision routes are inactive; collision remains separate from visual Z.
+
+## Visual depth
+
+A vector shape can extrude side faces and an optional rear cap from its resolved outline. Its playable face remains aligned with collision. Rear parallax responds to camera travel while the front face keeps its world position. Existing levels stay flat when depth is zero. See [Rendering effects](Rendering-Effects#terrain-depth) for the controls and test course.
 
 ## Invalid drafts, saves and compatibility
 
@@ -79,7 +83,7 @@ An invalid contour can remain visible as an editable draft while the last valid 
 
 Terrain edits use the spatial authoring history; material records use shared database history. A source/test switch is not an implicit conversion or merge. No automatic cell-to-vector conversion or compatibility with every early prototype is promised.
 
-Grouping, linked prefabs, general non-destructive Boolean groups, vector material effects and broader performance/interaction coverage remain work in progress. See [Prefab readiness](Prefab-Readiness), [Lighting](Lighting), [Editor basics](Editor-Basics), and [Testing](Testing). [Terrain geometry history](Terrain-Geometry-Research) preserves earlier development stages, including superseded open-path experiments.
+Grouping, linked prefabs, general non-destructive Boolean groups, broader performance/interaction coverage remain work in progress. See [Prefab readiness](Prefab-Readiness), [Lighting](Lighting), [Editor basics](Editor-Basics), and [Testing](Testing). [Terrain geometry history](Terrain-Geometry-Research) preserves earlier development stages, including superseded open-path experiments.
 
 Documentation: Wiktor · 10 December 2026.
 

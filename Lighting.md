@@ -6,9 +6,7 @@ PowerSurge has an opt-in static terrain-lighting pass and a normal-map compariso
 
 ## Vector terrain scope
 
-New vector levels currently render world-aligned repeating material color/tint plus per-shape brightness. They do **not** evaluate the cell renderer's normal maps, static-light profiles, bevel relief or material blending. The same saved material fields can exist without those vector bindings.
-
-The setup and bevel instructions below apply to the existing **cell-terrain renderer and surface study**. A vector level referencing a static profile does not make that pass run. Use [Terrain and materials](Terrain-and-Materials) for the current vector workflow; porting the effects is remaining integration work.
+Vector terrain supports world-aligned color textures, per-shape brightness, visual extrusion, and the receiving normal-lighting and direct-light PBR presets. Assign a compatible material and a Static lighting profile to opt in. The older cell contour bevel and material blending instructions below apply to the cell renderer. See [Rendering effects](Rendering-Effects) for vector depth, canvas effects, the world grade and static props.
 
 ## Light terrain
 
@@ -35,7 +33,7 @@ Bevels use a bounded distance computation over existing coverage. Refused change
 
 Use **Test > Laboratories** for the normal-map study, terrain-lighting course and bevel course. Study preview controls operate on temporary copies. The native renderer supports diffuse response, scalar roughness/specular/emission and normals within its current bounds; this is stylized surface lighting rather than full PBR.
 
-Calendar/weather-driven terrain illumination, point/spot placement, cast shadows, gameplay-light queries and height/AO/roughness/emission map sampling remain pending. A stored field or reference does not establish its renderer. Companion-map generation is planned; safe recipe/output storage exists separately.
+Calendar and weather feed the world grade. Per-surface calendar light, point and spot placement, cast shadows, and gameplay-light queries remain separate work. The vector PBR preset consumes AO, roughness, metallic, and emission masks. A stored field or reference does not establish its renderer. Companion-map generation is planned; safe recipe/output storage exists separately.
 
 See [Backgrounds and sky](Backgrounds-and-Sky), [Terrain](Terrain-and-Materials), and [Feature status](Feature-Status).
 
