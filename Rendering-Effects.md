@@ -1,6 +1,6 @@
 # Rendering effects
 
-PowerSurge keeps a level's visual depth separate from collision and Z-layer ordering. Terrain depth is editable directly in the level. Registered effects, materials, and optional presets also have saved project records.
+PowerSurge gives a level shared depth projection while retaining separate controls for collision and Z-layer ordering. Terrain depth is editable directly in the level. Registered effects, materials, and optional presets also have saved project records.
 
 ## Terrain depth
 
@@ -26,7 +26,9 @@ Decorations between the front and rear inherit the same camera parallax and cap 
 
 Select a terrain shape in **F12 → Pick** and expand **Shape depth**. Enter an integer depth step. Zero is the playable plane, positive values move toward the rear, and negative values move toward the foreground. Each step adds one level depth and the same camera-dependent parallax. Depth-step ordering separates shapes at equal Front Z, while Front Z remains available for deliberate layering.
 
-A nonzero depth step makes the shape visual only and disables its collision. Returning to zero leaves collision disabled until it is explicitly enabled again. To blend a one-way or other gameplay platform into a shifted visual surface, keep its collision on a separate unshifted object.
+**Level depth → Action plane offset (px)** sets one pixel distance for every solid terrain shape in the level. Zero retains authored collision positions; positive values move collision toward the rear along the shared depth angle, and negative values move it forward. It is independent of the visual depth distance and each shape’s depth step. Collision remains fixed in world coordinates as the camera moves, so parallax can move visual surfaces relative to it. Use non-solid shapes for purely cosmetic pieces. Levels without this setting default to zero. Earlier per-shape `action_step` fields are retained in source data but no longer control collision.
+
+A selected decoration has its own **Depth step**, projected using the same level depth and parallax in addition to its Z-based position; saved placements and captured prefab members retain it. At equal Z, greater depth steps draw behind smaller steps. Rectangular walls expose **Depth order** for the same secondary sort; this control orders their existing wall artwork and does not displace wall geometry or collision. Normal Z order remains primary.
 
 **Set Wall Z** enables an independent wall order. The wall is always drawn below its own front, even if its requested value is at or above Front Z. When Wall Z is unset, it follows immediately behind Front Z. These settings are stored in the terrain document and support the existing undo and save workflow.
 

@@ -19,6 +19,14 @@ The new architecture supersedes earlier claims that inventory must belong to a p
 | Authoring and spawners | **Partial:** the editor and shared drafts support selected services; the bundled non-roster actor template registry has no definitions. | Design reusable modules/classes and owner-aware overrides before an indexed registry; define spawner eligibility and visible unresolved overrides. Respect the separate prefab pause. |
 | Tests and evidence | **Scoped:** `src/bor/bor_core_test.c` targets the kernel; `src/bor/bor_bridge.c` includes historical in-engine scenario ticks for several services. | Determine which scenarios run in current packaging and add meaningful focused and connected checks. Historical fixtures and source controls alone do not prove current integration. |
 
+## Compile-readiness checkpoint
+
+Targeted syntax-only compiler checks passed for the changed BOR core, bridge, host, gameplay, progress, health-effect, editor and authoring translation units, plus the BOR core test source. Nine changed terrain, environment and authoring translation units also passed syntax-only checks. The three newly added environment sources used flags from an existing environment translation unit because the local compile database predates them. Existing compiler warnings remain; one newly introduced operation-inventory indentation warning was corrected.
+
+These checks did not link or run the application or its tests, and they do not prove a clean full build, runtime safety or historical save compatibility. The actor teardown and checkpoint limitations below remain open. New source files must be included in any source commit or package.
+
+After that checkpoint, an incremental native compile and link passed after fixing a terrain diagnostic call to match its current probe signature and recovering a missing cached SurgeScript archive. Configuration was also checked with a deliberately missing cached archive: CMake rediscovered the available library, and the source-content check passed. The existing installed build was not replaced. A clean-from-scratch build, staged package and gameplay acceptance have not been verified by this check.
+
 ## Verified adapter trace and tool research
 
 Mech traced the current BOR adapter and service seams in source. These are bounded implementation observations, not a generic actor contract:
@@ -80,11 +88,21 @@ Before implementation, reconcile the classification of out-of-bounds death, scri
 
 ## Actor removal and script-operation visibility
 
-A source review identified a potential stale-pointer hazard during actor destruction: host unbinding performs several fallible cleanup steps before removing its actor binding, while the controller proceeds to free the actor. The effects adapter can also retain an actor pointer, including in a session temporarily retained for boot rollback. This is a risk identified from source, not a reproduced failure or a completed fix. Retirement needs a nonthrowing, pointer-aware cleanup of every applicable binding and retained session, preservation of roster health, and a clear outcome for partially failed service cleanup. Reentrant destruction and rollback need explicit handling. Fault-injection and connected teardown checks are required before treating the issue as resolved.
+A source review identified a potential stale-pointer hazard during actor destruction: host unbinding performs fallible cleanup before removing its actor binding, while the controller proceeds to free the actor. Source now includes a narrow safeguard, called after unbind returns, that removes exact actor-pointer matches from the active and retained sessions’ effect bindings and the matching global binding before further teardown. It does not change roster health. A static review conditionally passed this limited change, and four in-memory effect-binding checks were added; neither has been built or run.
+
+This does not complete safe retirement. Source now has a per-controller guard against direct recursive destruction, and the outer fault boundary isolates its cancellation, notice and UI-release attempts and prevents recursive fault recovery. Static review conditionally passed both changes; they have not been built or run. The pointer safeguard still cannot run if a `noexcept` destructor terminates during unbind, and other teardown callbacks, object-manager lifetime, stale roster lifetimes, partial service cleanup and rollback remain unresolved. Fault-injection and connected teardown checks are required before treating the risk as resolved.
 
 **View > Live diagnostics > BORController bindings (partial)** now provides a small curated list of existing binding names, argument counts and guidance. It is manually maintained, may drift from registration, and is neither a complete method registry nor a command executor. Velocity getter descriptions note their cached-motion refresh. More complete typed metadata and an operation browser still require an authoritative registration contract. This source-only addition has not been built or run.
 
 The tracked event failure notice now distinguishes existing error categories and, where available, gives the failed command row. It continues to warn that earlier effects remain applied. It reports the tracked event only and does not infer a specific cause for an ambiguous denial. This source-only change has not been built or run.
+
+## Checkpoint provenance and fault observability
+
+Checkpoint restoration can swap in the staged roster before actor health has been rewound. If actor unbind fails in that interval, pointer and lifetime identity do not establish which health value is authoritative. A fallback that blindly detaches with live HP could overwrite the staged checkpoint value. Roster retirement must therefore use explicit transaction provenance; the retained rollback roster must not be modified by guessing from its current role. No fallback was added.
+
+**View > Live diagnostics > Host fault counters** now exposes copied, process-lifetime counts of exceptions caught in host-boundary bodies, their subset occurring during recovery, and exceptions caught by individual recovery steps. The counters do not detect termination inside `noexcept` operations, account for every possible failure, or prove that recovery succeeded. They assume engine-thread access; that assumption has not been audited across every host-boundary caller. This source-only diagnostic has not been built or run.
+
+A fully isolated fault-injection check requires a production-used boundary that accepts local state and nonallocating injected callbacks. Extracting the shared boundary without changing nesting and exception behavior needs a reviewable design and verification; a separate imitation would not verify the production path. Actual checkpoint, VM and rollback behavior still require connected tests.
 
 ## Definition and spawn binding prerequisites
 
