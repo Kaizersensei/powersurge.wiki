@@ -67,3 +67,38 @@ A level's visual_props array places registered visual models. A prop can referen
 Use **Test > Laboratories** or run the native executable with --lab terrain-depth or --lab terrain-render. Each starts a separate course and uses disposable progress. The terrain course illustrates parallax, a slope, and an opening in the floor. The rendering course adds registered material and world effects, a card, and a transformed model.
 
 Signed: Graphite.
+
+
+## Measuring terrain performance
+
+Open **Live diagnostics → Frame performance** from the editor menu. Reset the frame history before a comparison. The panel retains the most recent 3,600 presented frames in memory, including gameplay while the window is closed. **Copy frame CSV** sends the current history to the clipboard. Capture the data before changing levels or including long pauses. Copying and displaying statistics also cost time, so close the panel during measurement.
+
+Edit **powersurge.ini** beside the executable and restart PowerSurge. Portable updates preserve this file. The default settings are
+
+    [performance]
+    terrain_renderer=legacy
+    collision=cached
+
+The following values select terrain rendering.
+
+| Value | Drawing path |
+| --- | --- |
+| legacy (default) | CPU-projected geometry submitted to Allegro with local depth targets |
+| mesh | Persistent GPU vertex buffers with oblique orthographic projection and local depth targets |
+| direct | Mesh rendering plus direct wall drawing on compatible depth targets |
+
+The requested mode is displayed in the diagnostics panel. **Mesh uploads** counts successful buffer creations. After the first view of the course, camera movement across the same shapes should use the existing buffers. Look at **Direct wall passes** and **Wall targets** to determine which passes ran. A direct pass requires compatible depth ownership, projection, scale and opaque materials. Other layers use local depth. Unsupported mesh allocations fall back to CPU submission.
+
+Use **collision=bitmap** for an uncached comparison with bitmap conversion. Use **collision=cached** for direct cell conversion and reuse. **Mask reuse** counts previously assembled masks and **Mask pixels built** counts newly processed pixels. Camera motion can expose new clipped regions. Gameplay and F12 editing have different update paths.
+
+For repeatable comparisons use the same level, 1920×1080 world view, zoom, sync settings and camera route. Warm up the route and reset history for each 60-second run. Repeat each case three times. Compare stationary, continuous traversal, return traversal, dense overlapping walls, F12 dragging and hierarchy browsing. Hold collision mode constant while varying the renderer, then hold the renderer constant while varying collision. Check slopes, internal joins, caps, lighting, cutouts, ordering, parallax, collision, picking and undo visually.
+
+Read the times as nested measurements. Scene update includes obstacle and script processing. Render includes terrain submission and display flip. Input to flip measures elapsed time from the earliest captured input timestamp to flip return, which includes queue delay. GPU timestamps require compatible desktop OpenGL and can arrive together in a later frame. Compare their totals across warmed captures. Frame interval measures successive completed presentations. The 60 Hz reference budget is 16.67 ms. Examine 95th and 99th percentiles and intervals longer than 33.33 ms alongside background system activity.
+
+Signed by Graphite.
+
+## Portable application data
+
+The writable **userdata** folder beside the executable holds disposable lab workspaces, recent project history, general editor preferences, draft recovery, caches and standalone saves. The bundled project and explicitly opened projects keep their session files, drafts, editor preferences and saves in the project's **.powersurge** directory. Include both folders and **powersurge.ini** when backing up the portable application. Project copies and test snapshots exclude launch settings and runtime state.
+
+Signed by Graphite.
